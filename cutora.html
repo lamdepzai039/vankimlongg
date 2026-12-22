@@ -77,12 +77,13 @@ button,input{font:inherit;color:inherit}
 .brand-mark{width:calc(48 * var(--u));height:calc(48 * var(--u));display:block;flex:none;
   border-radius:calc(12 * var(--u));
   box-shadow:0 calc(1 * var(--u)) calc(3 * var(--u)) rgba(0,0,0,.25)}
-.brand-name{font-weight:680;font-size:calc(35.5 * var(--u));letter-spacing:calc(-0.95 * var(--u));line-height:1;transform:translateY(calc(-0.5 * var(--u)))}
-.back{display:inline-flex;align-items:center;gap:calc(13 * var(--u));font-weight:520;color:var(--amber-2);
-  font-size:max(12.5px, calc(17.4 * var(--u)));letter-spacing:calc(-0.621 * var(--u));line-height:1;
-  transform:translateY(calc(0 * var(--u)));opacity:1;transition:opacity .2s}
-.back:hover{opacity:.8}
-.back svg{width:calc(14.5 * var(--u));height:calc(14.5 * var(--u));flex:none}
+.brand-name{font-weight:680;font-size:calc(35.5 * var(--u));letter-spacing:calc(-0.95 * var(--u));line-height:1;
+  transform:translateY(calc(-0.5 * var(--u)));text-shadow:0 2px 8px rgba(0,0,0,.7)}
+.back{display:inline-flex;min-height:44px;align-items:center;gap:10px;padding:0 15px;border:1px solid rgba(255,255,255,.16);
+  border-radius:999px;color:#fff;background:var(--btn);box-shadow:0 6px 16px rgba(0,0,0,.18);
+  font-weight:600;font-size:14px;letter-spacing:0;line-height:1;transition:background .2s,transform .2s}
+.back:hover{transform:translateY(-1px);background:#173f5e}
+.back svg{width:15px;height:15px;flex:none;color:var(--amber)}
 
 .headline{margin:0;font-weight:600;font-size:calc(62 * var(--u));line-height:calc(70 * var(--u));letter-spacing:calc(-2.604 * var(--u))}
 .headline .l{display:block;white-space:nowrap}
@@ -91,11 +92,6 @@ button,input{font:inherit;color:inherit}
   font-size:max(13.5px, calc(20 * var(--u)));line-height:calc(27.5 * var(--u));letter-spacing:calc(-0.8 * var(--u))}
 .pitch-copy .l{display:block;white-space:nowrap}
 .pitch-copy .l2{letter-spacing:calc(-0.805 * var(--u))}
-.dots{display:flex;align-items:center;margin-top:calc(35.5 * var(--u));height:calc(9 * var(--u))}
-.dots i{display:block;flex:none;width:calc(9 * var(--u));height:calc(9 * var(--u));border-radius:50%;background:rgba(255,255,255,0.55);margin-left:calc(9 * var(--u))}
-.dots i.on{width:calc(34.5 * var(--u));height:calc(9 * var(--u));border-radius:calc(4.5 * var(--u));background:var(--amber);margin-left:0}
-.dots i.on + i{margin-left:calc(9 * var(--u))}
-
 /* card (right) */
 .panel{flex:none;display:flex;width:calc(742.4 * var(--u));
   padding:calc(18 * var(--u)) calc(18.2 * var(--u)) calc(22.5 * var(--u)) 0;
@@ -119,6 +115,7 @@ button,input{font:inherit;color:inherit}
 .field.pw .input{padding-right:calc(64 * var(--u));letter-spacing:calc(-0.291 * var(--u))}
 .input::placeholder{color:var(--placeholder);opacity:1}
 .input:focus{border-color:#9aa3b2;box-shadow:0 0 0 calc(3 * var(--u)) rgba(23,23,23,.06)}
+.input:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-color:var(--brand);box-shadow:0 0 0 4px rgba(23,104,196,.14)}
 .eye{position:absolute;top:50%;right:calc(21 * var(--u));transform:translateY(calc(-50% + 0 * var(--u)));
   display:grid;place-items:center;width:calc(26 * var(--u));height:calc(26 * var(--u));padding:0;border:0;background:none;color:#868991;cursor:pointer}
 .eye svg{width:calc(26 * var(--u));height:calc(22 * var(--u));display:block}
@@ -159,154 +156,55 @@ button,input{font:inherit;color:inherit}
   transform:translateX(calc(-0.5 * var(--u)))}
 .signup a{color:#805400;font-weight:680;letter-spacing:calc(-0.191 * var(--u))}
 .auth-status{min-height:calc(22 * var(--u));margin:calc(12 * var(--u)) 0 0;color:#8a4b09;font-size:max(12px,calc(15 * var(--u)));line-height:1.55}
+.auth-status:not(:empty){padding:12px 14px;border:1px solid #e8d7af;border-radius:10px;color:#62470e;background:#fff8e6}
 .btn-google:disabled{cursor:not-allowed;opacity:.72}
 
-/* ------------------------------------------------------------------
-   Compact layouts (tablet / phone).  Both are "fit-to-screen":
-   the page is exactly one viewport tall, never scrolls, and every
-   size is expressed in --c, a unit derived from the viewport so the
-   whole composition always fits inside it.
-     • Stack  – any portrait screen: pitch on the photo, card below.
-     • Split  – landscape phones / small landscape windows: a compact
-                version of the desktop side-by-side layout.
-------------------------------------------------------------------- */
-@media (orientation:portrait), (orientation:landscape) and (max-width:1199px), (orientation:landscape) and (max-height:599px){
-  html,body{height:100%;overflow:hidden;overscroll-behavior:none}
-  body{min-height:0}
-  .bg{left:0;top:0;right:0;bottom:0;min-height:0}
-  .page{height:100vh;height:100dvh;min-height:0;overflow:hidden}
-  .hero{min-height:0;overflow:hidden}
-  .brand{gap:calc(10 * var(--c))}
-  .brand-mark{width:var(--k-mark);height:var(--k-mark);border-radius:calc(var(--k-mark) * .253)}
-  .brand-name{font-size:var(--k-brand);letter-spacing:-.02em;transform:none}
-  .back{font-size:var(--k-back);letter-spacing:-.01em;gap:calc(9 * var(--c));transform:none}
-  .back svg{width:calc(var(--k-back) * .9);height:calc(var(--k-back) * .9)}
-  .headline{font-size:var(--k-h);line-height:1.12;letter-spacing:-.03em}
+@media (orientation:portrait), (max-width:767px), (max-height:599px){
+  html,body{height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain}
+  body{min-height:100vh;min-height:100dvh}
+  .bg{inset:0;min-height:100vh;min-height:100dvh;background-position:42% 30%}
+  .page{height:auto;min-height:100vh;min-height:100dvh;overflow:visible;flex-direction:column}
+  .hero{flex:0 0 auto;min-height:clamp(190px,26vh,280px);justify-content:space-between;overflow:visible;
+    padding:max(18px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-left)) 18px}
+  .brand{gap:8px}
+  .brand-mark{width:36px;height:36px;border-radius:10px}
+  .brand-name{font-size:18px;letter-spacing:-.02em;transform:none}
+  .back{min-height:44px;gap:8px;padding:0 13px;font-size:13px;letter-spacing:0;transform:none}
+  .back svg{width:14px;height:14px}
+  .headline{font-size:clamp(28px,7vw,34px);line-height:1.12;letter-spacing:-.03em;text-wrap:balance}
   .headline .l,.pitch-copy .l{display:inline;white-space:normal}
   .headline .l2,.pitch-copy .l2{letter-spacing:inherit}
-  .pitch-copy{margin-top:calc(10 * var(--c));max-width:none;font-size:var(--k-p);line-height:1.45;letter-spacing:-.01em}
-  .dots{margin-top:calc(14 * var(--c));height:calc(7 * var(--c))}
-  .dots i{width:calc(5 * var(--c));height:calc(5 * var(--c));margin-left:calc(5 * var(--c))}
-  .dots i.on{width:calc(26 * var(--c));height:calc(7 * var(--c));border-radius:calc(3.5 * var(--c))}
-  .dots i.on + i{margin-left:calc(5 * var(--c))}
-  .panel{box-sizing:border-box;min-height:0}
-  .card{border-radius:var(--k-radius);padding:var(--k-pad-y) var(--k-pad-x);align-items:center;justify-content:center;min-height:0}
-  .form{width:100%;max-width:var(--k-form);transform:none}
-  .title{font-size:var(--k-title);line-height:1.15;letter-spacing:-.03em}
-  .lede{margin-top:var(--k-gap-xs);font-size:var(--k-small);line-height:1.4;letter-spacing:-.005em}
-  .label,.label.pw{font-size:var(--k-label);line-height:1.3;letter-spacing:-.01em}
-  .label{margin-top:var(--k-gap-l)}
-  .label.pw{margin-top:var(--k-gap-m)}
-  .field,.field.pw{margin-top:var(--k-gap-xs)}
-  .input{height:var(--k-ctl);border-width:1px;border-radius:calc(var(--k-ctl) * .19);padding-left:calc(var(--k-ctl) * .3);font-size:var(--k-input);letter-spacing:-.01em}
-  .field.pw .input{padding-right:calc(var(--k-ctl) * 1.05);letter-spacing:-.01em}
-  .eye{right:calc(var(--k-ctl) * .3);transform:translateY(-50%);width:calc(var(--k-ctl) * .48);height:calc(var(--k-ctl) * .48)}
-  .eye svg{width:100%;height:auto}
-  .row{margin-top:var(--k-gap-m);gap:calc(8 * var(--c))}
-  .check{font-size:var(--k-small);letter-spacing:-.01em;gap:calc(8 * var(--c))}
-  .check .txt,.forgot,.btn-primary span,.btn-google svg,.btn-google span{transform:none}
-  .box{width:calc(var(--k-small) * 1.45);height:calc(var(--k-small) * 1.45);border-width:1.5px;border-radius:calc(var(--k-small) * .38)}
-  .box svg{width:60%;height:60%}
-  .forgot{font-size:var(--k-small);letter-spacing:-.01em;white-space:nowrap}
-  .btn-primary{margin-top:var(--k-gap-l);height:var(--k-ctl);font-size:var(--k-btn);letter-spacing:-.01em}
-  .divider{margin-top:var(--k-gap-m);gap:calc(12 * var(--c));font-size:var(--k-tiny);letter-spacing:0;line-height:1.2}
+  .pitch-copy{max-width:38ch;margin:8px 0 0;font-size:14px;line-height:1.5;letter-spacing:0}
+  .panel{flex:0 0 auto;box-sizing:border-box;width:auto;padding:0 16px max(24px,env(safe-area-inset-bottom))}
+  .card{width:min(100%,520px);min-height:0;margin:0 auto;padding:24px;border-radius:20px;align-items:stretch;justify-content:flex-start}
+  .form{width:100%;max-width:440px;margin:0 auto;transform:none}
+  .title{font-size:27px;line-height:1.2;letter-spacing:-.03em}
+  .lede{margin-top:8px;font-size:14px;line-height:1.5;letter-spacing:0}
+  .label,.label.pw{font-size:13px;line-height:1.4;letter-spacing:0}
+  .label{margin-top:22px}
+  .label.pw{margin-top:18px}
+  .field,.field.pw{margin-top:6px}
+  .input{height:48px;padding:0 14px;border-width:1px;border-radius:11px;font-size:16px;letter-spacing:0}
+  .field.pw .input{padding-right:52px}
+  .eye{right:4px;width:44px;height:44px;transform:translateY(-50%)}
+  .eye svg{width:22px;height:20px}
+  .row{min-height:44px;flex-wrap:wrap;gap:8px 12px;margin-top:16px}
+  .check{gap:8px;font-size:13px;letter-spacing:0;line-height:1.4}
+  .check .txt{transform:none}
+  .box{width:20px;height:20px;border-width:1.5px;border-radius:5px}
+  .box svg{width:14px;height:14px}
+  .forgot{display:inline-flex;min-height:44px;align-items:center;font-size:13px;letter-spacing:0;line-height:1.4;white-space:nowrap;transform:none}
+  .btn-primary{min-height:48px;height:auto;margin-top:16px;border-radius:12px;font-size:15px;letter-spacing:0}
+  .btn-primary span,.btn-google svg,.btn-google span{transform:none}
+  .auth-status{min-height:0;margin:10px 0 0;font-size:13px;line-height:1.5}
+  .divider{gap:12px;margin-top:20px;font-size:12px;letter-spacing:0;line-height:1.3}
   .divider::before,.divider::after{height:1px;transform:none}
-  .btn-google{margin-top:var(--k-gap-m);height:var(--k-ctl);font-size:var(--k-btn);letter-spacing:-.01em;gap:calc(9 * var(--c));border-width:1px}
-  .btn-google svg{width:calc(var(--k-ctl) * .43);height:calc(var(--k-ctl) * .43)}
-  .signup{margin-top:var(--k-gap-m);font-size:var(--k-small);letter-spacing:-.005em;line-height:1.3;transform:none}
+  .btn-google{min-height:48px;height:auto;gap:10px;margin-top:16px;border-width:1px;border-radius:12px;font-size:14px;letter-spacing:0}
+  .btn-google svg{width:20px;height:20px}
+  .signup{margin:16px 0 0;font-size:13px;letter-spacing:0;line-height:1.5;transform:none}
   .signup a{letter-spacing:inherit}
 }
-
-/* Stack — base artboard 390×844 */
-@media (orientation:portrait){
-  :root{
-    --c:min(calc(100vw / 390), calc(100dvh / 844));
-    --k-mark:calc(30 * var(--c)); --k-brand:calc(22 * var(--c)); --k-back:calc(13 * var(--c));
-    --k-h:calc(28 * var(--c)); --k-p:calc(13.5 * var(--c));
-    --k-radius:calc(22 * var(--c)); --k-pad-y:calc(24 * var(--c)); --k-pad-x:calc(22 * var(--c)); --k-form:calc(400 * var(--c));
-    --k-title:calc(28 * var(--c)); --k-label:calc(13 * var(--c)); --k-small:calc(13.5 * var(--c)); --k-tiny:calc(12 * var(--c));
-    --k-input:calc(14.5 * var(--c)); --k-btn:calc(15 * var(--c)); --k-ctl:calc(46 * var(--c));
-    --k-gap-xs:calc(6 * var(--c)); --k-gap-m:calc(14 * var(--c)); --k-gap-l:calc(18 * var(--c));
-  }
-  @supports not (height:100dvh){:root{--c:min(calc(100vw / 390), calc(100vh / 844))}}
-  .bg{background-position:42% 30%}
-  .shade{background:linear-gradient(180deg,rgba(4,17,29,.46) 0,rgba(4,17,29,.08) 35%,rgba(4,17,29,.56) 100%)}
-  .page{flex-direction:column}
-  .hero{flex:1 1 auto;justify-content:space-between;
-    padding:max(calc(18 * var(--c)), env(safe-area-inset-top)) calc(20 * var(--c)) calc(20 * var(--c))}
-  .panel{flex:0 0 auto;width:auto;padding:0 calc(10 * var(--c)) max(calc(10 * var(--c)), env(safe-area-inset-bottom))}
-}
-/* Shorter portrait screens (iPhone SE/8, most Androids, iPads):
-   drop the paragraph so the type can stay larger. */
-@media (orientation:portrait) and (min-aspect-ratio:10/19){
-  :root{--c:min(calc(100vw / 390), calc(100dvh / 720))}
-  @supports not (height:100dvh){:root{--c:min(calc(100vw / 390), calc(100vh / 720))}}
-  .pitch-copy{display:none}
-}
-
-/* Split — base artboard 700×390 */
-@media (orientation:landscape) and (max-width:1199px), (orientation:landscape) and (max-height:599px){
-  :root{
-    --c:min(calc(100vw / 700), calc(100dvh / 390));
-    --k-mark:calc(26 * var(--c)); --k-brand:calc(19 * var(--c)); --k-back:calc(12 * var(--c));
-    --k-h:calc(22 * var(--c)); --k-p:calc(11.5 * var(--c));
-    --k-radius:calc(18 * var(--c)); --k-pad-y:calc(14 * var(--c)); --k-pad-x:calc(28 * var(--c)); --k-form:none;
-    --k-title:calc(22 * var(--c)); --k-label:calc(11 * var(--c)); --k-small:calc(11.5 * var(--c)); --k-tiny:calc(10.5 * var(--c));
-    --k-input:calc(12.5 * var(--c)); --k-btn:calc(13 * var(--c)); --k-ctl:calc(34 * var(--c));
-    --k-gap-xs:calc(4 * var(--c)); --k-gap-m:calc(9 * var(--c)); --k-gap-l:calc(11 * var(--c));
-  }
-  @supports not (height:100dvh){:root{--c:min(calc(100vw / 700), calc(100vh / 390))}}
-  .bg{background-position:35% 40%}
-  .page{flex-direction:row}
-  .hero{flex:1 1 auto;padding:max(calc(18 * var(--c)), env(safe-area-inset-top)) calc(24 * var(--c)) calc(20 * var(--c)) max(calc(28 * var(--c)), env(safe-area-inset-left))}
-  .panel{flex:0 0 auto;width:calc(420 * var(--c));padding:calc(8 * var(--c)) max(calc(8 * var(--c)), env(safe-area-inset-right)) calc(8 * var(--c)) 0}
-  .card{justify-content:center}
-}
-
-/* Touch devices: 16px inputs stop iOS Safari zooming the page on focus */
-@media (pointer:coarse){
-  @media (orientation:portrait), (orientation:landscape) and (max-width:1199px), (orientation:landscape) and (max-height:599px){
-    .input{font-size:max(16px, var(--k-input))}
-  }
-}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}.bg video{display:none}}
-
-/* One entrance sequence. Backwards fill prevents a flash before each cue;
-   after each animation ends, the element returns to its authored styles. */
-@media (prefers-reduced-motion:no-preference){
-  @keyframes enter-card{
-    from{opacity:0;transform:translate3d(0,14px,0) scale(.99)}
-    to{opacity:1;transform:none}
-  }
-  @keyframes enter-type{
-    from{opacity:.65;clip-path:inset(0 0 100% 0);transform:translate3d(0,10px,0)}
-    to{opacity:1;clip-path:inset(0 0 0 0);transform:none}
-  }
-  @keyframes enter-soft{
-    from{opacity:0;transform:translate3d(0,8px,0)}
-    to{opacity:1;transform:none}
-  }
-  .brand{animation:enter-soft .48s cubic-bezier(.22,1,.36,1) .10s backwards}
-  .back{animation:enter-soft .45s cubic-bezier(.22,1,.36,1) .18s backwards}
-  .card{animation:enter-card .8s cubic-bezier(.16,1,.3,1) .14s backwards}
-  .headline .l{animation:enter-type .78s cubic-bezier(.16,1,.3,1) .33s backwards}
-  .headline .l2{animation-delay:.45s}
-  .title{animation:enter-type .72s cubic-bezier(.16,1,.3,1) .45s backwards}
-  .lede{animation:enter-soft .52s cubic-bezier(.22,1,.36,1) .72s backwards}
-  .pitch-copy{animation:enter-soft .55s cubic-bezier(.22,1,.36,1) .90s backwards}
-  .dots{animation:enter-soft .44s cubic-bezier(.22,1,.36,1) 1.10s backwards}
-  .label:not(.pw),.field:not(.pw){animation:enter-soft .55s cubic-bezier(.22,1,.36,1) .82s backwards}
-  .label.pw,.field.pw{animation:enter-soft .55s cubic-bezier(.22,1,.36,1) .98s backwards}
-  .row{animation:enter-soft .5s cubic-bezier(.22,1,.36,1) 1.13s backwards}
-  .btn-primary{animation:enter-soft .5s cubic-bezier(.22,1,.36,1) 1.24s backwards}
-  .divider{animation:enter-soft .43s cubic-bezier(.22,1,.36,1) 1.38s backwards}
-  .btn-google{animation:enter-soft .52s cubic-bezier(.22,1,.36,1) 1.47s backwards}
-  .signup{animation:enter-soft .48s cubic-bezier(.22,1,.36,1) 1.58s backwards}
-  @media (orientation:portrait), (orientation:landscape) and (max-width:1199px), (orientation:landscape) and (max-height:599px){
-    .headline .l{animation:none}
-    .headline{animation:enter-type .78s cubic-bezier(.16,1,.3,1) .33s backwards}
-  }
-}
 </style>
 </head>
 <body>
@@ -316,7 +214,7 @@ button,input{font:inherit;color:inherit}
 <div class="page">
   <section class="hero" aria-label="Đăng nhập Vạn Kim Long">
     <header class="topbar">
-      <a class="brand" href="freight-services-hero.html#top" aria-label="Vạn Kim Long — về trang chủ">
+      <a class="brand" href="mainapp.html#top" aria-label="Vạn Kim Long — về trang chủ">
         <svg class="brand-mark" viewBox="0 0 37.5 37.5" aria-hidden="true">
           <defs><linearGradient id="amb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC233"/><stop offset="1" stop-color="#F58A07"/></linearGradient></defs>
           <rect width="37.5" height="37.5" rx="9.5" fill="#10283D"/>
@@ -326,7 +224,7 @@ button,input{font:inherit;color:inherit}
         </svg>
         <span class="brand-name">Vạn Kim Long</span>
       </a>
-      <a class="back" href="freight-services-hero.html#top" aria-label="Về trang chủ">
+      <a class="back" href="mainapp.html#top" aria-label="Về trang chủ">
         <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 7H1.2M7 1.2 1.2 7 7 12.8"/></svg>
         <span>Về trang chủ</span>
       </a>
@@ -335,9 +233,6 @@ button,input{font:inherit;color:inherit}
     <div class="pitch">
       <h2 class="headline"><span class="l">Vững tay lái.</span> <span class="l l2">Vững mọi hành trình.</span></h2>
       <p class="pitch-copy"><span class="l">Vận tải đường bộ nội địa, kết nối đúng nhu cầu.</span> <span class="l l2">Đồng hành cùng doanh nghiệp trên từng chuyến hàng.</span></p>
-      <div class="dots" aria-hidden="true">
-        <i class="on"></i><i></i><i></i>
-      </div>
     </div>
   </section>
 
@@ -353,7 +248,7 @@ button,input{font:inherit;color:inherit}
         <label class="label pw" for="password">Mật khẩu</label>
         <div class="field pw">
           <input class="input" id="password" name="password" type="password" autocomplete="current-password" required placeholder="Nhập mật khẩu">
-          <button class="eye" type="button" aria-label="Hiện mật khẩu" aria-pressed="false">
+          <button class="eye" type="button" aria-label="Hiện mật khẩu" aria-pressed="false" aria-controls="password">
             <svg viewBox="0 0 26 22" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M1.6 15c2.9-4.5 6.9-6.8 11.4-6.8s8.5 2.3 11.4 6.8c-2.9 4.5-6.9 6.7-11.4 6.7S4.5 19.5 1.6 15Z"/>
               <circle cx="13" cy="15" r="3.5" stroke-width="2.6"/>
@@ -365,7 +260,7 @@ button,input{font:inherit;color:inherit}
 
         <div class="row">
           <label class="check"><input type="checkbox" name="remember"><span class="box"><svg viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 7.4 3 3 6-6.4"/></svg></span><span class="txt">Ghi nhớ đăng nhập</span></label>
-          <a class="forgot" href="tel:+84962984499">Quên mật khẩu?</a>
+          <a class="forgot" href="tel:+84962984499">Quên mật khẩu? Gọi hỗ trợ</a>
         </div>
 
         <button class="btn btn-primary" type="submit"><span>Đăng nhập</span></button>

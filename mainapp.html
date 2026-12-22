@@ -17,7 +17,7 @@
 
 :root{
   --white:#fff; --ink:#101c29; --band:#071725; --blue:#2167ed; --gold:#f3b52f; --grey:#e9eef4;
-  --cond:"Be Vietnam Pro", system-ui, sans-serif;
+  --cond:"Anton","Be Vietnam Pro",system-ui,sans-serif;
   --sans:"Be Vietnam Pro", system-ui, sans-serif;
   --mono:"JetBrains Mono", ui-monospace, Menlo, monospace;
   --u:min(100vw / 1440, 100vh / 960);
@@ -27,18 +27,26 @@ html,body{margin:0;background:var(--band);scroll-behavior:smooth;scroll-padding-
 body{color:var(--ink);font-family:var(--sans);font-synthesis:none;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 a{color:inherit;text-decoration:none}
 button,input,textarea{font:inherit}
+.scroll-progress{position:fixed;z-index:12;top:0;right:0;left:0;height:2px;pointer-events:none;background:rgba(243,181,47,.18)}
+.scroll-progress span{display:block;width:100%;height:100%;transform:scaleX(var(--progress,0));transform-origin:left center;background:var(--gold)}
 
 /* ---------- the scroll track: one sticky scene ---------- */
 .track{position:relative;background:var(--white)}
 .scene{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;
   background:linear-gradient(to bottom, var(--white) 0 var(--edge, 87%), var(--band) var(--edge, 87%) 100%)}
+.scene:before{position:absolute;z-index:2;inset:0;pointer-events:none;opacity:var(--pointer-glow,0);
+  background:radial-gradient(ellipse 32rem 24rem at var(--pointer-x,68%) var(--pointer-y,44%),rgba(243,181,47,.16),transparent 76%);
+  mix-blend-mode:screen;transition:opacity .45s ease;content:""}
+.scene:after{position:absolute;z-index:1;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(7,23,37,0) 31%,rgba(7,23,37,.68) 61%,rgba(7,23,37,.94) 83%,#071725 100%);
+  content:""}
 
 /* giant letters read as BEHIND the truck: they sit above the clip but darken-blend with it,
    so they only show where the clip is white; the truck and container (all darker than the
    letters' grey) win everywhere they overlap */
 .giant{position:absolute;z-index:1;mix-blend-mode:darken;left:0;bottom:calc(100% - var(--edge-px, 0px));margin:0;white-space:nowrap;
-  font:800 calc(330 * var(--u))/.88 var(--cond);letter-spacing:-.065em;text-transform:uppercase;
-  color:var(--grey);transform:translate3d(var(--gx, 100vw),0,0);will-change:transform;pointer-events:none}
+  font:400 calc(330 * var(--u))/.88 var(--cond);letter-spacing:-.04em;text-transform:uppercase;
+  color:var(--grey);transform:translate3d(calc(var(--gx, 100vw) + var(--pointer-depth-x,0px)),var(--pointer-depth-y,0px),0);will-change:transform;pointer-events:none}
 .clip{position:absolute;display:block;pointer-events:none}
 
 /* readout: how fast you're scrolling, as truck speed */
@@ -51,26 +59,53 @@ button,input,textarea{font:inherit}
 .strip{position:absolute;left:0;top:calc(76 * var(--u));display:flex;align-items:flex-start;
   gap:calc(120 * var(--u));transform:translate3d(var(--sx, 100vw),0,0);will-change:transform;color:#fff}
 .lead{flex:none;display:flex;gap:calc(64 * var(--u));align-items:flex-start}
-.lead h2{margin:0;font:800 calc(64 * var(--u))/.98 var(--cond);letter-spacing:-.045em;text-transform:uppercase;white-space:nowrap}
+.lead h2{margin:0;font:400 calc(64 * var(--u))/.98 var(--cond);letter-spacing:-.02em;text-transform:uppercase;white-space:nowrap}
 .lead h2 span{display:block}
 .lead h2 .b{color:var(--gold)}
 .lead p{margin:calc(6 * var(--u)) 0 0;width:calc(250 * var(--u));
-  font:400 calc(12 * var(--u))/1.5 var(--sans);color:rgba(255,255,255,.62)}
+  font:400 clamp(13px,calc(14 * var(--u)),16px)/1.6 var(--sans);color:rgba(255,255,255,.82)}
 .lead p + p{margin-top:calc(12 * var(--u))}
 .cards{flex:none;display:flex;margin:0;padding:0;list-style:none;padding-top:calc(4 * var(--u))}
 .card{width:calc(270 * var(--u));padding:0 calc(30 * var(--u));border-left:1px solid rgba(255,255,255,.12)}
 .card:first-child{border-left:0;padding-left:0}
 .card svg{display:block;width:calc(38 * var(--u));height:calc(38 * var(--u));margin-bottom:calc(26 * var(--u))}
-.card h3,.card p{background:linear-gradient(90deg,#fff 0 calc(var(--s, 0%) - 34%), var(--gold) calc(var(--s, 0%) - 6%), transparent calc(var(--s, 0%) + 26%));
-  -webkit-background-clip:text;background-clip:text;color:transparent}
-.card h3{margin:0 0 calc(12 * var(--u));font:800 calc(26 * var(--u))/1.08 var(--cond);letter-spacing:-.035em;text-transform:uppercase}
-.card p{margin:0;font:400 calc(12.4 * var(--u))/1.5 var(--sans)}
+.card h3{position:relative;margin:0 0 calc(12 * var(--u));padding-bottom:calc(10 * var(--u));
+  font:400 calc(26 * var(--u))/1.08 var(--cond);letter-spacing:-.015em;text-transform:uppercase;color:#fff}
+.card h3:after{position:absolute;bottom:0;left:0;width:36px;height:2px;transform:scaleX(var(--s,0));transform-origin:left center;background:var(--gold);content:""}
+.card p{margin:0;font:400 clamp(13px,calc(14.5 * var(--u)),16px)/1.6 var(--sans);color:rgba(255,255,255,.84)}
 
 .pill{position:absolute;left:50%;bottom:calc(36 * var(--u));transform:translate(-50%, calc((1 - var(--ph, 0)) * 24px));
   opacity:var(--ph, 0);transition:opacity .4s ease, transform .4s ease;pointer-events:auto;
   font:500 calc(10 * var(--u))/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#fff;
   padding:calc(13 * var(--u)) calc(22 * var(--u));border:1px solid rgba(255,255,255,.4);border-radius:999px}
 .pill:hover{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+
+/* ---------- opening message over the cinematic freight scene ---------- */
+.hero-copy{position:absolute;z-index:3;left:clamp(22px,6vw,92px);bottom:clamp(28px,5vh,54px);
+  width:min(660px,calc(100% - 48px));color:#fff;opacity:var(--intro,1);
+  transform:perspective(1100px) rotateX(calc(var(--tilt-y,0) * 1deg)) rotateY(calc(var(--tilt-x,0) * 1deg))
+    translate3d(var(--pointer-depth-x,0px),calc((1 - var(--intro,1)) * 18px + var(--pointer-depth-y,0px)),0);
+  transform-origin:20% 80%;transition:opacity .2s linear,transform .2s linear;pointer-events:auto}
+.hero-copy h1{max-width:680px;margin:0;color:#fff;font:400 clamp(38px,5.4vw,76px)/.99 var(--cond);
+  letter-spacing:-.02em;text-wrap:balance}
+.hero-copy h1 span{color:var(--gold)}
+.hero-copy>p{max-width:54ch;margin:17px 0 0;color:rgba(255,255,255,.82);
+  font:450 clamp(14px,1.15vw,16px)/1.7 var(--sans);text-wrap:pretty}
+.hero-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:24px}
+.hero-primary,.hero-phone{display:inline-flex;min-height:48px;align-items:center;justify-content:center;gap:10px;
+  padding:0 18px;border:1px solid transparent;border-radius:12px;font:750 13px/1 var(--sans);
+  transition:transform .18s ease,background .18s ease,border-color .18s ease,color .18s ease}
+.hero-primary{border-color:var(--gold);background:var(--gold);color:#14263a}
+.hero-primary:hover{transform:translateY(-2px);background:#ffd06a}
+.hero-phone{border-color:rgba(255,255,255,.34);color:#fff;background:rgba(255,255,255,.06)}
+.hero-phone:hover{transform:translateY(-2px);border-color:var(--gold);background:rgba(255,255,255,.12)}
+.hero-primary svg,.hero-phone svg{width:18px;height:18px;flex:none}
+.hero-copy a:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.hero-scroll{display:flex;width:max-content;align-items:center;gap:11px;margin-top:26px;
+  color:rgba(255,255,255,.82);font:600 11px/1 var(--sans);letter-spacing:.04em}
+.hero-scroll-mark{position:relative;display:block;width:13px;height:23px;border:1px solid rgba(255,255,255,.55);border-radius:8px}
+.hero-scroll-mark:after{position:absolute;top:4px;left:50%;width:2px;height:5px;transform:translateX(-50%);border-radius:2px;background:var(--gold);animation:scroll-tick 1.7s cubic-bezier(.16,1,.3,1) infinite;content:""}
+@keyframes scroll-tick{0%{opacity:0;transform:translate(-50%,0)}25%{opacity:1}100%{opacity:0;transform:translate(-50%,8px)}}
 
 /* ---------- nav: stays available across the long scroll-driven hero ---------- */
 .nav{position:fixed;z-index:10;top:14px;left:50%;display:flex;width:min(calc(100% - 36px),1400px);
@@ -105,10 +140,10 @@ button,input,textarea{font:inherit}
   .strip{top:calc(44 * var(--u));gap:calc(56 * var(--u));padding-left:22px}
   .lead{flex-direction:column;gap:calc(14 * var(--u))}
   .lead h2{font-size:calc(46 * var(--u))}
-  .lead p{width:calc(300 * var(--u));font-size:calc(13 * var(--u))}
+  .lead p{width:calc(300 * var(--u));font-size:clamp(13px,calc(14 * var(--u)),15px)}
   .card{width:calc(250 * var(--u))}
   .card h3{font-size:calc(26 * var(--u))}
-  .card p{font-size:calc(13 * var(--u))}
+  .card p{font-size:clamp(13px,calc(14.5 * var(--u)),15px)}
   .speed{font-size:11px;left:20px;top:22px}
   .nav{top:9px;width:calc(100% - 20px);min-height:60px;gap:10px;padding:7px 8px;border-radius:15px}
   .logo{gap:8px;font-size:12px;letter-spacing:.065em}
@@ -119,6 +154,7 @@ button,input,textarea{font:inherit}
   .links{gap:7px;font-size:11px}
   .links .hide-s{display:none}
   .links .nav-item{display:none}
+  .links .nav-item[href="#svc-title"]{display:inline-flex;min-height:44px;align-items:center}
   .login-link{min-height:40px;gap:6px;padding:0 8px;font-size:11px}
   .login-link svg{width:15px;height:15px}
   .cta{min-height:40px;gap:6px;padding:0 11px;border-radius:11px;font-size:11px}
@@ -126,10 +162,23 @@ button,input,textarea{font:inherit}
   .pill{font-size:11px;padding:12px 20px;bottom:28px}
 }
 @media(max-width:560px){
-  .login-link span,.cta-full{display:none}
+  .hero-copy{left:20px;bottom:24px;width:calc(100% - 40px)}
+  .hero-copy h1{font-size:clamp(34px,9vw,42px);line-height:1.04}
+  .hero-copy>p{max-width:42ch;margin-top:11px;font-size:13px;line-height:1.55}
+  .hero-actions{gap:9px;margin-top:16px}
+  .hero-primary,.hero-phone{min-height:44px;gap:8px;padding:0 12px;font-size:12px}
+  .hero-scroll{margin-top:17px;font-size:10px}
+  .cta-full{display:none}
   .cta-compact{display:inline}
 }
 @media(max-width:380px){
+  .hero-copy{left:17px;bottom:19px;width:calc(100% - 34px)}
+  .hero-copy h1{font-size:33px}
+  .hero-copy>p{font-size:12px}
+  .hero-actions{gap:7px;margin-top:13px}
+  .hero-primary,.hero-phone{min-height:42px;padding:0 9px;font-size:11px}
+  .hero-primary svg,.hero-phone svg{width:16px;height:16px}
+  .hero-scroll{margin-top:13px}
   .nav{width:calc(100% - 12px);gap:5px;padding:6px}
   .logo{gap:6px;font-size:10px}
   .logo-mark{width:36px;height:36px;border-radius:11px}
@@ -137,11 +186,19 @@ button,input,textarea{font:inherit}
   .logo-copy small{font-size:10px;letter-spacing:.04em}
   .links{gap:5px}
   .login-link{width:36px;min-height:36px;padding:0}
+  .login-link span{display:none}
   .cta{min-height:36px;gap:6px;padding:0 9px;font-size:10px}
+}
+@media(max-height:520px) and (orientation:landscape){
+  .hero-copy{left:28px;bottom:16px;width:min(560px,calc(100% - 56px))}
+  .hero-copy h1{font-size:clamp(30px,5vw,48px)}
+  .hero-copy>p,.hero-scroll{display:none}
+  .hero-actions{margin-top:13px}
+  .hero-primary,.hero-phone{min-height:40px}
 }
 .company{position:relative;padding:100px max(28px,calc((100% - 1120px)/2)) 30px;color:#eaf0f6;background:linear-gradient(145deg,#091b2b,#0d263b)}
 .company-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:70px;align-items:start}
-.company h2{max-width:570px;margin:0 0 17px;color:#fff;font:800 clamp(38px,5vw,62px)/1.04 var(--cond);letter-spacing:-.04em;text-wrap:balance}
+.company h2{max-width:570px;margin:0 0 17px;color:#fff;font:400 clamp(38px,5vw,62px)/1.04 var(--cond);letter-spacing:-.02em;text-wrap:balance}
 .company-copy{max-width:54ch;margin:0;color:rgba(234,240,246,.76);font-size:15px;line-height:1.8;text-wrap:pretty}
 .company-details{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;margin:27px 0 0;padding:0;list-style:none}
 .company-details li{padding:13px 0;border-top:1px solid rgba(255,255,255,.13)}
@@ -193,12 +250,42 @@ button,input,textarea{font:inherit}
 .quote-result .quote-zalo:hover{background:#ffd26b}
 .quote-status{display:block;min-height:20px;margin-top:9px;color:#526174;font-size:12px;line-height:1.6}
 .company-footer{display:flex;justify-content:space-between;gap:16px;margin-top:34px;padding-top:17px;border-top:1px solid rgba(255,255,255,.13);color:rgba(234,240,246,.64);font-size:11px;line-height:1.65}
+/* ---------- seasonal treatment: winter freight, in the existing brand palette ---------- */
+:root{--holiday-pine:#174a3b;--holiday-pine-deep:#082a27;--holiday-berry:#bd4843}
+.nav{border-color:rgba(23,74,59,.2)}
+.nav:before{position:absolute;top:-1px;right:20px;left:20px;height:3px;border-radius:0 0 3px 3px;
+  background:linear-gradient(90deg,var(--holiday-pine) 0 38%,var(--holiday-berry) 38% 68%,var(--gold) 68%);content:""}
+.logo-mark{position:relative}
+.logo-mark:after{position:absolute;top:5px;right:5px;width:6px;height:6px;border:1px solid #fff;border-radius:50%;background:var(--holiday-berry);content:""}
+.snowfall{position:absolute;z-index:2;inset:0;overflow:hidden;pointer-events:none}
+.snowfall:before,.snowfall:after{position:absolute;top:-100%;right:0;left:0;height:200%;content:"";will-change:transform;
+  background-image:radial-gradient(circle at 18px 34px,rgba(255,255,255,.8) 1.3px,transparent 1.8px),
+    radial-gradient(circle at 92px 116px,rgba(255,255,255,.64) 1px,transparent 1.6px),
+    radial-gradient(circle at 174px 72px,rgba(255,255,255,.72) 1.4px,transparent 2px),
+    radial-gradient(circle at 231px 166px,rgba(255,255,255,.56) 1px,transparent 1.6px);
+  background-size:260px 230px;animation:holiday-snowfall 21s linear infinite}
+.snowfall:after{opacity:.55;background-position:54px 36px;background-size:190px 180px;animation-duration:15s;animation-delay:-7s}
+@keyframes holiday-snowfall{to{transform:translate3d(-16px,50%,0)}}
+.holiday-note{display:flex;align-items:center;gap:8px;margin:14px 0 0;color:rgba(255,255,255,.88);
+  font:500 12px/1.45 var(--sans);letter-spacing:.015em}
+.holiday-note svg{width:16px;height:16px;flex:none;color:var(--gold)}
+.hero-copy h1 span{color:#ffd06a}
+.company{background:linear-gradient(145deg,#08201e,var(--holiday-pine-deep) 55%,#102d2b)}
+.contact-card{border-color:rgba(198,224,211,.2);background:rgba(231,246,237,.065)}
+.quote-panel{background:radial-gradient(ellipse at 2% 5%,rgba(189,72,67,.22),transparent 42%),linear-gradient(125deg,#103c32,#082522)}
+.quote-panel:before{border-color:rgba(243,181,47,.13)}
+.quote-symbol{border-color:rgba(243,181,47,.5);background:rgba(243,181,47,.12)}
+.quote-form-card{border-color:rgba(243,181,47,.34)}
+.quote-form button{background:var(--gold)}
+.quote-form button:hover{background:#ffd06a}
+.quote-result{border-color:#e8d7af}
 @media(max-width:850px){.company{padding:76px 26px 26px}.company-grid{grid-template-columns:1fr;gap:30px}.quote-panel{grid-template-columns:1fr;gap:28px;margin-top:46px;padding:30px}.quote-copy h3{max-width:600px}.quote-copy>p{max-width:60ch}.quote-trust{margin-top:18px}.contact-card{max-width:none}}
-@media(max-width:560px){.company{padding:62px 20px 22px}.company h2{font-size:42px}.company-copy{font-size:14px}.company-details{gap:0 16px}.company-details strong{font-size:12px}.company-details small{font-size:10px}.contact-card{padding:23px 19px}.quote-panel{gap:22px;margin-top:34px;padding:20px 16px;border-radius:19px}.quote-heading{grid-template-columns:46px minmax(0,1fr);gap:12px}.quote-symbol{width:46px;height:46px;border-radius:13px}.quote-symbol svg{width:23px;height:23px}.quote-copy h3{font-size:34px}.quote-copy>p{font-size:14px}.quote-form-card{padding:21px 17px;border-radius:14px}.quote-form-heading{font-size:19px}.quote-form-note{margin-bottom:18px;font-size:12px}.quote-form{grid-template-columns:1fr;gap:13px}.quote-field.full,.quote-form button{grid-column:auto}.quote-form button{min-height:50px}.quote-result-actions{align-items:stretch}.quote-result-actions>*{flex:1}.company-footer{display:grid;gap:6px}}
-@media(prefers-reduced-motion:reduce){html,body{scroll-behavior:auto}.ticker,.float-panel{animation:none!important}}
+@media(max-width:560px){.company{padding:62px 20px 22px}.company h2{font-size:42px}.company-copy{font-size:14px}.company-details{gap:0 16px}.company-details strong{font-size:12px}.company-details small{font-size:10px}.contact-card{padding:23px 19px}.quote-panel{gap:22px;margin-top:34px;padding:20px 16px;border-radius:19px}.quote-heading{grid-template-columns:46px minmax(0,1fr);gap:12px}.quote-symbol{width:46px;height:46px;border-radius:13px}.quote-symbol svg{width:23px;height:23px}.quote-copy h3{font-size:34px}.quote-copy>p{font-size:14px}.quote-form-card{padding:21px 17px;border-radius:14px}.quote-form-heading{font-size:19px}.quote-form-note{margin-bottom:18px;font-size:12px}.quote-form{grid-template-columns:1fr;gap:13px}.quote-field.full,.quote-form button{grid-column:auto}.quote-form button{min-height:50px}.quote-result-actions{align-items:stretch}.quote-result-actions>*{flex:1}.company-footer{display:grid;gap:6px}.holiday-note{gap:7px;margin-top:11px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){html,body{scroll-behavior:auto}.ticker,.float-panel,.hero-scroll-mark:after,.snowfall:before,.snowfall:after{animation:none!important}.scene:before,.hero-copy,.hero-primary,.hero-phone,.cta{transition:none}}
 </style>
 </head>
 <body>
+<div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
 <div class="track" id="track">
   <nav class="nav" id="top" aria-label="Điều hướng chính">
     <a class="logo" href="#top" aria-label="Vạn Kim Long — trang chủ">
@@ -227,8 +314,29 @@ button,input,textarea{font:inherit}
     <video class="clip" id="clip" muted playsinline preload="auto" poster="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/2307e4bf-be39-42b4-b579-e168aeccabf0.jpg"
            aria-label="A teal reach-stacker lifts a container and lowers it onto a black truck's trailer"
            data-src-hd="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/409763c0-95f4-49d3-a601-dc564d55072b.mp4" data-src-sd="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/b3718419-7a0a-478d-bfb0-0ff8bef7f3f7.mp4"></video>
+    <div class="snowfall" aria-hidden="true"></div>
     <p class="giant" id="giant" aria-hidden="true">Vạn Kim Long</p>
     <p class="speed" id="speed" aria-hidden="true">VKL · VẬN TẢI NỘI ĐỊA</p>
+
+    <div class="hero-copy" id="heroCopy" aria-labelledby="hero-title" aria-hidden="false">
+      <h1 id="hero-title">Vận tải hàng hóa<br><span>đường bộ nội địa.</span></h1>
+      <p>Chia sẻ điểm nhận, điểm giao và thông tin hàng hóa để trao đổi phương án vận chuyển phù hợp.</p>
+      <div class="hero-actions">
+        <a class="hero-primary" href="#contact">
+          <span>Yêu cầu báo giá</span>
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M10 4l6 6-6 6"/></svg>
+        </a>
+        <a class="hero-phone" href="tel:+84962984499">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.1 3.2 8.6 6 7 8.1a12 12 0 0 0 4.9 4.9l2.1-1.6 2.8 2.5-.9 2.5c-.3.8-1.2 1.2-2 .9C8 15.1 4.9 12 2.7 6.1c-.3-.8.1-1.7.9-2l2.5-.9Z"/></svg>
+          <span>0962 984 499</span>
+        </a>
+      </div>
+      <div class="holiday-note">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M10 1.8v16.4M2.9 5.9l14.2 8.2M2.9 14.1l14.2-8.2M6.2 2.8 10 5l3.8-2.2M6.2 17.2 10 15l3.8 2.2M2.8 9.7 5 13.5l-2.2 3.8M17.2 9.7 15 13.5l2.2 3.8"/></svg>
+        <span>Giáng sinh an lành · Hành trình an tâm</span>
+      </div>
+      <div class="hero-scroll" aria-hidden="true"><span class="hero-scroll-mark"></span><span>Cuộn để khám phá dịch vụ</span></div>
+    </div>
 
     <section class="band" aria-labelledby="svc-title" id="services">
       <div class="strip" id="strip">
@@ -377,9 +485,11 @@ button,input,textarea{font:inherit}
   const REC = /[?&]rec=1/.test(location.search);
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = id => document.getElementById(id);
-  const track = $('track'), scene = $('scene'), clip = $('clip'), giant = $('giant'),
-        strip = $('strip'), speed = $('speed'), cards = [...document.querySelectorAll('.card')];
+  const track = $('track'), scene = $('scene'), clip = $('clip'), giant = $('giant'), heroCopy = $('heroCopy'),
+        strip = $('strip'), speed = $('speed'), scrollProgress = $('scrollProgress'),
+        cards = [...document.querySelectorAll('.card')];
   const narrow = matchMedia('(max-width: 900px)').matches;
+  const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
   clip.src = narrow ? clip.dataset.srcSd : clip.dataset.srcHd;
 
   /* the clip's own geometry (fractions of its 16:9 frame): the black band's top edge sits at
@@ -420,11 +530,20 @@ button,input,textarea{font:inherit}
     const q = clamp(y / (A * vh));                     // handling clip progress
     const r = clamp((y - A * vh) / (B * vh));           // services strip progress
     scene.style.setProperty('--ph', q >= SETTLE ? 1 : 0);
+    const intro = 1 - clamp((q - .72) / .24);
+    heroCopy.style.setProperty('--intro', String(intro));
+    const introActive = q < .96;
+    if (heroCopy.inert !== !introActive) {
+      heroCopy.inert = !introActive;
+      heroCopy.setAttribute('aria-hidden', String(!introActive));
+      heroCopy.style.pointerEvents = introActive ? 'auto' : 'none';
+    }
     strip.style.setProperty('--sx', (vw - r * run) + 'px');
     giant.style.setProperty('--gx', (vw - r * grun) + 'px');
+    scrollProgress.style.setProperty('--progress', clamp(y / Math.max(1, document.documentElement.scrollHeight - vh)));
     for (const c of cards) {
       const x = c.getBoundingClientRect().left / vw;   // 1 = right edge
-      c.style.setProperty('--s', (clamp((.98 - x) / .3, -.4, 1.6) * 100) + '%');
+      c.style.setProperty('--s', clamp((.98 - x) / .3));
     }
     return q * span();
   }
@@ -439,6 +558,49 @@ button,input,textarea{font:inherit}
   layout();
   addEventListener('resize', layout);
   document.fonts && document.fonts.ready.then(layout);
+
+  document.querySelector('.nav-item[href="#svc-title"]').addEventListener('click', event => {
+    event.preventDefault();
+    const portrait = vw < 768 || vw <= vh;
+    const inset = portrait ? 0 : Math.min(80, vw * .06);
+    const stripProgress = clamp((vw - inset) / run);
+    if (location.hash !== '#svc-title') history.pushState(null, '', '#svc-title');
+    window.scrollTo({ top: A * vh + stripProgress * B * vh, behavior: RM ? 'auto' : 'smooth' });
+  });
+
+  let pointerFrame = 0, pointerClientX = 0, pointerClientY = 0;
+  function resetPointer() {
+    if (pointerFrame) cancelAnimationFrame(pointerFrame);
+    pointerFrame = 0;
+    scene.style.setProperty('--pointer-glow', '0');
+    scene.style.setProperty('--pointer-depth-x', '0px');
+    scene.style.setProperty('--pointer-depth-y', '0px');
+    heroCopy.style.setProperty('--tilt-x', '0');
+    heroCopy.style.setProperty('--tilt-y', '0');
+  }
+  scene.addEventListener('pointermove', event => {
+    if (RM || !finePointer.matches || heroCopy.inert || event.pointerType === 'touch') return;
+    pointerClientX = event.clientX;
+    pointerClientY = event.clientY;
+    if (pointerFrame) return;
+    pointerFrame = requestAnimationFrame(() => {
+      pointerFrame = 0;
+      const bounds = scene.getBoundingClientRect();
+      const x = clamp((pointerClientX - bounds.left) / bounds.width);
+      const y = clamp((pointerClientY - bounds.top) / bounds.height);
+      const dx = (x - .5) * 10;
+      const dy = (y - .5) * 6;
+      scene.style.setProperty('--pointer-x', (x * 100) + '%');
+      scene.style.setProperty('--pointer-y', (y * 100) + '%');
+      scene.style.setProperty('--pointer-glow', '1');
+      scene.style.setProperty('--pointer-depth-x', dx + 'px');
+      scene.style.setProperty('--pointer-depth-y', dy + 'px');
+      heroCopy.style.setProperty('--tilt-x', ((x - .5) * 1.8).toFixed(2));
+      heroCopy.style.setProperty('--tilt-y', ((.5 - y) * 1.4).toFixed(2));
+    });
+  });
+  scene.addEventListener('pointerleave', resetPointer);
+  scene.addEventListener('pointercancel', resetPointer);
 
   if (REC) {
     /* scripted scroll for the frame-by-frame recorder */
