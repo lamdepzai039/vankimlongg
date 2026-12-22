@@ -157,6 +157,10 @@ button,input{font:inherit;color:inherit}
 .signup a{color:#805400;font-weight:680;letter-spacing:calc(-0.191 * var(--u))}
 .auth-status{min-height:calc(22 * var(--u));margin:calc(12 * var(--u)) 0 0;color:#8a4b09;font-size:max(12px,calc(15 * var(--u)));line-height:1.55}
 .auth-status:not(:empty){padding:12px 14px;border:1px solid #e8d7af;border-radius:10px;color:#62470e;background:#fff8e6}
+.auth-status[data-kind="error"]:not(:empty){border-color:#e7bdb7;color:#772f2b;background:#fff2f0}
+.auth-status[data-kind="success"]:not(:empty){border-color:#b9d8c2;color:#245b37;background:#eff8f1}
+.signup-only[hidden],#authOptionsRow[hidden],#oauthDivider[hidden],#googleLogin[hidden]{display:none!important}
+.btn:disabled{cursor:wait;opacity:.72}
 .btn-google:disabled{cursor:not-allowed;opacity:.72}
 
 @media (orientation:portrait), (max-width:767px), (max-height:599px){
@@ -206,6 +210,7 @@ button,input{font:inherit;color:inherit}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}.bg video{display:none}}
 </style>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
 <div class="bg" aria-hidden="true"><video src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/b3718419-7a0a-478d-bfb0-0ff8bef7f3f7.mp4" muted loop playsinline autoplay preload="auto"></video></div>
@@ -239,9 +244,13 @@ button,input{font:inherit;color:inherit}
   <main class="panel">
     <div class="card">
       <form class="form" id="loginForm">
-        <h1 class="title">Chào mừng trở lại</h1>
-        <p class="lede">Đăng nhập để tiếp tục kết nối cùng Vạn Kim Long.</p>
+        <h1 class="title" id="authTitle">Chào mừng trở lại</h1>
+        <p class="lede" id="authLede">Đăng nhập để tiếp tục kết nối cùng Vạn Kim Long.</p>
 
+        <div class="signup-only" id="signupNameGroup" hidden>
+          <label class="label" for="fullName">Họ và tên</label>
+          <div class="field"><input class="input" id="fullName" name="fullName" type="text" autocomplete="name" placeholder="Nhập họ tên"></div>
+        </div>
         <label class="label" for="email">Email đăng nhập</label>
         <div class="field"><input class="input" id="email" name="email" type="email" autocomplete="username" required placeholder="Nhập email của bạn"></div>
 
@@ -257,23 +266,27 @@ button,input{font:inherit;color:inherit}
             </svg>
           </button>
         </div>
+        <div class="signup-only" id="confirmPasswordGroup" hidden>
+          <label class="label pw" for="confirmPassword">Nhập lại mật khẩu</label>
+          <div class="field pw"><input class="input" id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" placeholder="Nhập lại mật khẩu"></div>
+        </div>
 
-        <div class="row">
+        <div class="row" id="authOptionsRow">
           <label class="check"><input type="checkbox" name="remember"><span class="box"><svg viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 7.4 3 3 6-6.4"/></svg></span><span class="txt">Ghi nhớ đăng nhập</span></label>
           <a class="forgot" href="tel:+84962984499">Quên mật khẩu? Gọi hỗ trợ</a>
         </div>
 
-        <button class="btn btn-primary" type="submit"><span>Đăng nhập</span></button>
+        <button class="btn btn-primary" type="submit"><span id="authSubmitLabel">Đăng nhập</span></button>
         <p class="auth-status" id="authStatus" role="status" aria-live="polite"></p>
 
-        <div class="divider"><span>Hoặc đăng nhập bằng</span></div>
+        <div class="divider" id="oauthDivider"><span>Hoặc đăng nhập bằng</span></div>
 
         <button class="btn btn-google" id="googleLogin" type="button" aria-describedby="authStatus">
           <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
           <span>Đăng nhập bằng Google</span>
         </button>
 
-        <p class="signup">Chưa có tài khoản? <a href="tel:+84962984499">Liên hệ hỗ trợ</a></p>
+        <p class="signup"><span id="signupPrompt">Chưa có tài khoản?</span> <a href="#signup" id="authModeToggle">Đăng ký</a></p>
       </form>
     </div>
   </main>
@@ -289,12 +302,153 @@ button,input{font:inherit;color:inherit}
       eye.setAttribute('aria-pressed',show);eye.setAttribute('aria-label',show?'Ẩn mật khẩu':'Hiện mật khẩu');
     });
     var status=document.getElementById('authStatus');
-    document.getElementById('loginForm').addEventListener('submit',function(event){
-      event.preventDefault();
-      status.textContent='Đăng nhập chưa khả dụng vì hệ thống xác thực chưa được kết nối. Vui lòng liên hệ Vạn Kim Long qua số 0962 984 499.';
+    var form=document.getElementById('loginForm');
+    var remember=form.querySelector('input[name="remember"]');
+    var nameInput=document.getElementById('fullName');
+    var passwordConfirm=document.getElementById('confirmPassword');
+    var signupNameGroup=document.getElementById('signupNameGroup');
+    var confirmPasswordGroup=document.getElementById('confirmPasswordGroup');
+    var authOptionsRow=document.getElementById('authOptionsRow');
+    var oauthDivider=document.getElementById('oauthDivider');
+    var googleButton=document.getElementById('googleLogin');
+    var authTitle=document.getElementById('authTitle');
+    var authLede=document.getElementById('authLede');
+    var submitLabel=document.getElementById('authSubmitLabel');
+    var authToggle=document.getElementById('authModeToggle');
+    var signupPrompt=document.getElementById('signupPrompt');
+    var signupMode=false;
+    var client=null;
+    var clientStorage=null;
+    var rememberKey='vkl_auth_remember';
+    var supabaseUrl='https://kxmmjpihaasqfxvyeoxz.supabase.co';
+    var supabaseKey='sb_publishable_1BFcHm4cSDYuKuI129P8Sg_Hm_5_rEh';
+    var authCallback=new URLSearchParams(location.search).has('code')||location.hash.indexOf('access_token=')!==-1;
+
+    remember.checked=localStorage.getItem(rememberKey)==='true';
+    function setStatus(text,kind){
+      status.textContent=text;
+      if(kind)status.setAttribute('data-kind',kind);else status.removeAttribute('data-kind');
+    }
+    function getClient(){
+      var storage=remember.checked?localStorage:sessionStorage;
+      if(client&&clientStorage===storage)return client;
+      if(!window.supabase||typeof window.supabase.createClient!=='function')throw new Error('Không tải được thư viện Supabase.');
+      client=window.supabase.createClient(supabaseUrl,supabaseKey,{auth:{storage:storage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+      clientStorage=storage;
+      client.auth.onAuthStateChange(function(event,session){
+        if(authCallback&&event==='SIGNED_IN'&&session)location.replace('mainapp.html#top');
+      });
+      return client;
+    }
+    function saveRememberChoice(){
+      if(remember.checked)localStorage.setItem(rememberKey,'true');
+      else localStorage.removeItem(rememberKey);
+    }
+    function messageForError(error){
+      var message=error&&error.message?String(error.message):'';
+      if(/invalid login credentials/i.test(message))return 'Email hoặc mật khẩu không chính xác.';
+      if(/already registered/i.test(message))return 'Email này đã được đăng ký. Hãy đăng nhập.';
+      if(/password should be at least/i.test(message))return 'Mật khẩu chưa đủ độ dài theo yêu cầu.';
+      return 'Không thể hoàn tất yêu cầu: '+(message||'vui lòng thử lại sau.');
+    }
+    function setMode(signup){
+      signupMode=signup;
+      signupNameGroup.hidden=!signup;
+      confirmPasswordGroup.hidden=!signup;
+      authOptionsRow.hidden=signup;
+      oauthDivider.hidden=signup;
+      googleButton.hidden=signup;
+      nameInput.required=signup;
+      passwordConfirm.required=signup;
+      if(signup)pw.setAttribute('minlength','8');else pw.removeAttribute('minlength');
+      pw.autocomplete=signup?'new-password':'current-password';
+      authTitle.textContent=signup?'Tạo tài khoản':'Chào mừng trở lại';
+      authLede.textContent=signup?'Đăng ký để nhận tư vấn và theo dõi yêu cầu vận chuyển.':'Đăng nhập để tiếp tục kết nối cùng Vạn Kim Long.';
+      submitLabel.textContent=signup?'Tạo tài khoản':'Đăng nhập';
+      signupPrompt.textContent=signup?'Đã có tài khoản?':'Chưa có tài khoản?';
+      authToggle.textContent=signup?'Đăng nhập':'Đăng ký';
+      authToggle.href=signup?'#login':'#signup';
+      setStatus('');
+    }
+    remember.addEventListener('change',function(){
+      saveRememberChoice();
+      client=null;
+      clientStorage=null;
     });
-    document.getElementById('googleLogin').addEventListener('click',function(){
-      status.textContent='Đăng nhập Google chưa được cấu hình. Vui lòng liên hệ Vạn Kim Long qua số 0962 984 499.';
+    authToggle.addEventListener('click',function(event){
+      event.preventDefault();
+      setMode(!signupMode);
+    });
+    form.addEventListener('submit',async function(event){
+      event.preventDefault();
+      if(!form.reportValidity())return;
+      if(signupMode&&pw.value!==passwordConfirm.value){
+        setStatus('Mật khẩu xác nhận chưa khớp. Vui lòng kiểm tra lại.','error');
+        passwordConfirm.focus();
+        return;
+      }
+      var button=form.querySelector('button[type="submit"]');
+      button.disabled=true;
+      button.setAttribute('aria-busy','true');
+      submitLabel.textContent=signupMode?'Đang tạo tài khoản...':'Đang đăng nhập...';
+      setStatus(signupMode?'Đang tạo tài khoản...':'Đang xác thực...','info');
+      try{
+        saveRememberChoice();
+        var authClient=getClient();
+        var email=document.getElementById('email').value.trim();
+        var result;
+        if(signupMode){
+          var options={data:{full_name:nameInput.value.trim()}};
+          if(location.protocol==='https:'||location.protocol==='http:')options.emailRedirectTo=new URL('cutora.html',location.href).href;
+          result=await authClient.auth.signUp({email:email,password:pw.value,options:options});
+        }else{
+          result=await authClient.auth.signInWithPassword({email:email,password:pw.value});
+        }
+        if(result.error)throw result.error;
+        if(signupMode&&!result.data.session){
+          pw.value='';
+          passwordConfirm.value='';
+          setStatus('Nếu email này có thể đăng ký, thư xác nhận đã được gửi. Hãy kiểm tra hộp thư và thư rác.','success');
+        }else{
+          setStatus(signupMode?'Tạo tài khoản thành công. Đang chuyển trang...':'Đăng nhập thành công. Đang chuyển trang...','success');
+          location.replace('mainapp.html#top');
+        }
+      }catch(error){
+        console.error('Supabase authentication failed.',error);
+        setStatus(messageForError(error),'error');
+      }finally{
+        button.disabled=false;
+        button.removeAttribute('aria-busy');
+        submitLabel.textContent=signupMode?'Tạo tài khoản':'Đăng nhập';
+      }
+    });
+    googleButton.addEventListener('click',async function(){
+      googleButton.disabled=true;
+      setStatus('Đang chuyển đến Google...','info');
+      try{
+        saveRememberChoice();
+        var authClient=getClient();
+        var options={};
+        if(location.protocol==='https:'||location.protocol==='http:')options.redirectTo=new URL('mainapp.html#top',location.href).href;
+        var result=await authClient.auth.signInWithOAuth({provider:'google',options:options});
+        if(result.error)throw result.error;
+      }catch(error){
+        console.error('Supabase Google sign-in failed.',error);
+        setStatus(messageForError(error)+' Nếu dùng Google, hãy bật nhà cung cấp này trong Supabase Auth.','error');
+        googleButton.disabled=false;
+      }
+    });
+    document.addEventListener('DOMContentLoaded',async function(){
+      if(!authCallback)return;
+      try{
+        var authClient=getClient();
+        var result=await authClient.auth.getSession();
+        if(result.error)throw result.error;
+        if(result.data.session)location.replace('mainapp.html#top');
+      }catch(error){
+        console.error('Supabase auth callback failed.',error);
+        setStatus('Không thể hoàn tất xác nhận đăng nhập. Hãy thử đăng nhập lại.','error');
+      }
     });
   })();
 </script>

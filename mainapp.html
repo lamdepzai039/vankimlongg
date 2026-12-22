@@ -249,6 +249,9 @@ button,input,textarea{font:inherit}
 .quote-result .quote-zalo{border-color:var(--gold);background:var(--gold)}
 .quote-result .quote-zalo:hover{background:#ffd26b}
 .quote-status{display:block;min-height:20px;margin-top:9px;color:#526174;font-size:12px;line-height:1.6}
+.quote-status[data-kind="error"]{color:#8a352d}
+.quote-status[data-kind="success"]{color:#245b37}
+.quote-form button:disabled{cursor:wait;opacity:.72;transform:none;box-shadow:none}
 .company-footer{display:flex;justify-content:space-between;gap:16px;margin-top:34px;padding-top:17px;border-top:1px solid rgba(255,255,255,.13);color:rgba(234,240,246,.64);font-size:11px;line-height:1.65}
 /* ---------- seasonal treatment: winter freight, in the existing brand palette ---------- */
 :root{--holiday-pine:#174a3b;--holiday-pine-deep:#082a27;--holiday-berry:#bd4843}
@@ -283,6 +286,7 @@ button,input,textarea{font:inherit}
 @media(max-width:560px){.company{padding:62px 20px 22px}.company h2{font-size:42px}.company-copy{font-size:14px}.company-details{gap:0 16px}.company-details strong{font-size:12px}.company-details small{font-size:10px}.contact-card{padding:23px 19px}.quote-panel{gap:22px;margin-top:34px;padding:20px 16px;border-radius:19px}.quote-heading{grid-template-columns:46px minmax(0,1fr);gap:12px}.quote-symbol{width:46px;height:46px;border-radius:13px}.quote-symbol svg{width:23px;height:23px}.quote-copy h3{font-size:34px}.quote-copy>p{font-size:14px}.quote-form-card{padding:21px 17px;border-radius:14px}.quote-form-heading{font-size:19px}.quote-form-note{margin-bottom:18px;font-size:12px}.quote-form{grid-template-columns:1fr;gap:13px}.quote-field.full,.quote-form button{grid-column:auto}.quote-form button{min-height:50px}.quote-result-actions{align-items:stretch}.quote-result-actions>*{flex:1}.company-footer{display:grid;gap:6px}.holiday-note{gap:7px;margin-top:11px;font-size:12px}}
 @media(prefers-reduced-motion:reduce){html,body{scroll-behavior:auto}.ticker,.float-panel,.hero-scroll-mark:after,.snowfall:before,.snowfall:after{animation:none!important}.scene:before,.hero-copy,.hero-primary,.hero-phone,.cta{transition:none}}
 </style>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
 <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
@@ -424,7 +428,7 @@ button,input,textarea{font:inherit}
       <p>Cho chúng tôi biết một vài thông tin cơ bản. Đội ngũ Vạn Kim Long sẽ có thêm cơ sở để tư vấn tuyến vận chuyển phù hợp với nhu cầu của bạn.</p>
       <div class="quote-trust">
         <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10 4 4 8-8"/><circle cx="10" cy="10" r="8.2"/></svg>
-        <span>Thông tin được soạn thành bản nháp trên thiết bị của bạn.</span>
+        <span>Thông tin được lưu để đội ngũ liên hệ tư vấn sau khi bạn gửi yêu cầu.</span>
       </div>
     </div>
 
@@ -457,12 +461,12 @@ button,input,textarea{font:inherit}
           <textarea id="quoteNote" name="note" rows="3" placeholder="Thời gian dự kiến hoặc yêu cầu vận chuyển khác"></textarea>
         </div>
         <button type="submit">
-          <span>Soạn yêu cầu báo giá</span>
+          <span>Gửi yêu cầu báo giá</span>
           <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M10 4l6 6-6 6"/></svg>
         </button>
       </form>
       <div class="quote-result" id="quoteResult" aria-live="polite">
-        <strong>Bản nháp — chưa được gửi</strong>
+        <strong id="quoteResultTitle">Nội dung yêu cầu báo giá</strong>
         <label class="sr-only" for="quoteMessage">Nội dung tin nhắn báo giá</label>
         <textarea id="quoteMessage" readonly></textarea>
         <div class="quote-result-actions">
@@ -638,42 +642,107 @@ button,input,textarea{font:inherit}
 (() => {
   const form = document.getElementById('quoteForm');
   const result = document.getElementById('quoteResult');
+  const resultTitle = document.getElementById('quoteResultTitle');
   const message = document.getElementById('quoteMessage');
   const status = document.getElementById('quoteStatus');
   const copy = document.getElementById('copyQuote');
+  const submitButton = form.querySelector('button[type="submit"]');
+  const submitLabel = submitButton.querySelector('span');
+  const supabaseUrl = 'https://kxmmjpihaasqfxvyeoxz.supabase.co';
+  const supabaseKey = 'sb_publishable_1BFcHm4cSDYuKuI129P8Sg_Hm_5_rEh';
 
-  form.addEventListener('submit', event => {
+  const setStatus = (text, kind) => {
+    status.textContent = text;
+    if (kind) status.dataset.kind = kind;
+    else delete status.dataset.kind;
+  };
+  const getClient = () => {
+    if (!window.supabase || typeof window.supabase.createClient !== 'function') {
+      throw new Error('Không tải được thư viện Supabase. Vui lòng kiểm tra kết nối mạng rồi thử lại.');
+    }
+    const storage = localStorage.getItem('vkl_auth_remember') === 'true' ? localStorage : sessionStorage;
+    return window.supabase.createClient(supabaseUrl, supabaseKey, {
+      auth: { storage, persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+    });
+  };
+  const errorMessage = error => {
+    if (error && (error.code === '42P01' || error.code === 'PGRST205')) {
+      return 'Hệ thống chưa có bảng nhận yêu cầu báo giá. Vui lòng liên hệ quản trị viên.';
+    }
+    if (error && error.code === '42501') {
+      return 'Hệ thống chưa cấp quyền lưu yêu cầu báo giá. Vui lòng liên hệ quản trị viên.';
+    }
+    return 'Chưa thể lưu yêu cầu báo giá: ' + (error && error.message ? error.message : 'vui lòng thử lại sau.');
+  };
+
+  form.addEventListener('submit', async event => {
     event.preventDefault();
+    if (!form.reportValidity()) return;
     const values = new FormData(form);
-    const detail = (key, label) => label + ': ' + (String(values.get(key) || '').trim() || 'Chưa cung cấp');
+    const getValue = key => String(values.get(key) || '').trim();
+    if (!getValue('name') || !getValue('phone')) {
+      setStatus('Vui lòng nhập tên và số điện thoại hợp lệ.', 'error');
+      return;
+    }
     message.value = [
       'Yêu cầu báo giá — Vạn Kim Long',
-      'Tên: ' + String(values.get('name') || '').trim(),
-      'Số điện thoại: ' + String(values.get('phone') || '').trim(),
-      detail('from', 'Điểm nhận hàng'),
-      detail('to', 'Điểm giao hàng'),
-      detail('cargo', 'Thông tin hàng hóa'),
-      'Ghi chú: ' + (String(values.get('note') || '').trim() || 'Không có')
+      'Tên: ' + getValue('name'),
+      'Số điện thoại: ' + getValue('phone'),
+      'Điểm nhận hàng: ' + (getValue('from') || 'Chưa cung cấp'),
+      'Điểm giao hàng: ' + (getValue('to') || 'Chưa cung cấp'),
+      'Thông tin hàng hóa: ' + (getValue('cargo') || 'Chưa cung cấp'),
+      'Ghi chú: ' + (getValue('note') || 'Không có')
     ].join('\n');
-    status.textContent = 'Bản nháp được tạo trên thiết bị này, chưa gửi đi.';
     result.classList.add('is-visible');
-    message.focus();
+    resultTitle.textContent = 'Đang gửi yêu cầu báo giá...';
+    setStatus('Đang lưu thông tin an toàn...', 'info');
+    submitButton.disabled = true;
+    submitButton.setAttribute('aria-busy', 'true');
+    submitLabel.textContent = 'Đang gửi...';
+
+    try {
+      const supabase = getClient();
+      const sessionResult = await supabase.auth.getSession();
+      if (sessionResult.error) throw sessionResult.error;
+      const session = sessionResult.data.session;
+      const insertResult = await supabase.from('quote_requests').insert({
+        contact_name: getValue('name'),
+        phone: getValue('phone'),
+        origin: getValue('from') || null,
+        destination: getValue('to') || null,
+        cargo_details: getValue('cargo') || null,
+        notes: getValue('note') || null,
+        user_id: session ? session.user.id : null
+      });
+      if (insertResult.error) throw insertResult.error;
+      resultTitle.textContent = 'Yêu cầu đã được lưu thành công';
+      setStatus('Đã nhận yêu cầu. Đội ngũ Vạn Kim Long sẽ liên hệ tư vấn.', 'success');
+    } catch (error) {
+      console.error('Quote request could not be saved.', error);
+      resultTitle.textContent = 'Chưa gửi được yêu cầu';
+      setStatus(errorMessage(error) + ' Bạn vẫn có thể sao chép nội dung và gửi qua Zalo.', 'error');
+    } finally {
+      submitButton.disabled = false;
+      submitButton.removeAttribute('aria-busy');
+      submitLabel.textContent = 'Gửi yêu cầu báo giá';
+    }
   });
 
   copy.addEventListener('click', () => {
     if (!navigator.clipboard || !navigator.clipboard.writeText) {
       message.focus();
       message.select();
-      status.textContent = 'Không thể sao chép tự động tại đây. Nội dung đã được chọn để bạn sao chép.';
+      setStatus('Không thể sao chép tự động tại đây. Nội dung đã được chọn để bạn sao chép.', 'info');
       return;
     }
 
     navigator.clipboard.writeText(message.value).then(() => {
-      status.textContent = 'Đã sao chép. Mở Zalo và dán nội dung để gửi.';
-    }).catch(() => {
+      setStatus('Đã sao chép. Mở Zalo và dán nội dung để gửi.', 'success');
+    }).catch(error => {
+      console.error('Quote request could not be copied.', error);
       message.focus();
       message.select();
-      status.textContent = 'Trình duyệt chặn sao chép. Nội dung đã được chọn để bạn sao chép.';
+      setStatus('Trình duyệt chặn sao chép. Nội dung đã được chọn để bạn sao chép.', 'info');
     });
   });
 
