@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Xác minh OTP — Vạn Kim Long</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; min-height: 100%; background: #0e1015; color: #fff; font-family: "Be Vietnam Pro", system-ui, sans-serif; overflow-x: hidden; }
+    .wrap { min-height: 100dvh; display: flex; align-items: center; justify-content: center; padding: 24px; background: radial-gradient(ellipse 46% 40% at 50% 44%, rgba(47,111,237,.09), transparent 75%); }
+    .card { width: 100%; max-width: 390px; }
+    .back { width: 40px; height: 40px; border-radius: 50%; border: 1px solid #262c38; background: #191d26; color: #e5e9f0; display: flex; align-items: center; justify-content: center; cursor: pointer; margin-bottom: 32px; }
+    h1 { font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-size: 30px; font-weight: 700; letter-spacing: -.02em; }
+    .desc { margin-top: 10px; font-size: 14px; color: #8c95a4; line-height: 1.5; }
+    .email-row { min-width: 0; margin-top: 6px; display: flex; justify-content: space-between; align-items: center; font-size: 14px; }
+    .email-row span { overflow-wrap: anywhere; }
+    .link { background: none; border: none; color: #4b87f6; font-weight: 600; font-size: 12px; cursor: pointer; font-family: inherit; }
+    .link:disabled { cursor: wait; opacity: .5; }
+    .boxes { position: relative; margin-top: 36px; display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 10px; }
+    .box { position: relative; aspect-ratio: 1; border-radius: 18px; border: 1.75px solid #262c38; background: #171b23; display: flex; align-items: center; justify-content: center; font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-size: 26px; font-weight: 700; transition: border-color .2s, background .2s, box-shadow .2s; cursor: text; }
+    .box.active { border-color: #3b82f6; background: #1a2130; box-shadow: 0 0 0 3px rgba(59,130,246,.18); }
+    .box.err { border-color: #ef4444; background: rgba(239,68,68,.08); box-shadow: 0 0 0 3px rgba(239,68,68,.14); }
+    .box.ok { border-color: #22c55e; background: rgba(34,197,94,.08); box-shadow: 0 0 0 3px rgba(34,197,94,.14); }
+    .otp-input { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; border: 0; outline: 0; opacity: 0; color: transparent; background: transparent; caret-color: transparent; cursor: text; }
+    .otp-input::selection { color: transparent; background: transparent; }
+    .boxes:focus-within .box.active { border-color: #3b82f6; }
+    .caret { width: 2px; height: 28px; border-radius: 2px; background: #4b87f6; animation: blink 1s steps(1) infinite; }
+    @keyframes blink { 0%,48%{opacity:1} 50%,100%{opacity:0} }
+    @keyframes pop { 0%{transform:scale(.72);opacity:.3} 60%{transform:scale(1.1);opacity:1} 100%{transform:scale(1);opacity:1} }
+    @keyframes shake { 0%,100%{transform:translateX(0)} 14%{transform:translateX(-11px)} 30%{transform:translateX(10px)} 46%{transform:translateX(-8px)} 62%{transform:translateX(6px)} 78%{transform:translateX(-3px)} }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes draw { from { stroke-dashoffset: 36; } to { stroke-dashoffset: 0; } }
+    .pop { animation: pop .22s cubic-bezier(.16,1,.3,1); }
+    .shake { animation: shake .48s cubic-bezier(.36,.07,.19,.97); }
+    .spin { animation: spin .7s linear infinite; }
+    .draw { stroke-dasharray: 36; stroke-dashoffset: 36; animation: draw .3s cubic-bezier(.22,1,.36,1) forwards; }
+    .msg { margin-top: 20px; min-height: 20px; text-align: center; font-size: 12px; font-weight: 500; line-height: 1.5; }
+    .msg[data-kind="error"] { color: #f87171; }
+    .msg[data-kind="success"] { color: #4ade80; }
+    .msg[data-kind="info"] { color: #9dbcf5; }
+    .timer { min-height: 18px; margin-top: 4px; text-align: center; font-size: 12px; color: #7d8696; }
+    .btn-wrap { margin-top: 28px; display: flex; justify-content: center; }
+    .btn { width: 100%; height: 54px; border: none; border-radius: 16px; background: #2f6fed; color: #fff; font: 600 15px "Plus Jakarta Sans", system-ui, sans-serif; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 28px rgba(47,111,237,.28); transition: width .38s cubic-bezier(.65,0,.35,1), border-radius .38s cubic-bezier(.65,0,.35,1), background .28s, box-shadow .28s; }
+    .btn.morph { width: 54px; border-radius: 999px; }
+    .btn.err { background: #ef4444; box-shadow: 0 10px 28px rgba(239,68,68,.34); }
+    .btn.ok { background: #22c55e; box-shadow: 0 10px 28px rgba(34,197,94,.34); }
+    .btn:disabled { cursor: wait; opacity: .7; }
+    .resend { margin-top: 36px; text-align: center; font-size: 12px; color: #7d8696; line-height: 1.6; }
+    @media (max-width: 360px) { .wrap { padding: 18px; } .boxes { gap: 7px; } .box { border-radius: 14px; font-size: 23px; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <button class="back" type="button" id="backToSignup" aria-label="Quay lại đăng ký">&lsaquo;</button>
+      <h1>Xác minh OTP</h1>
+      <p class="desc">Nhập mã xác minh 6 chữ số đã gửi đến email của bạn.</p>
+      <div class="email-row"><span id="otpEmail"></span></div>
+      <div class="boxes" id="boxes" role="group" aria-label="Mã xác minh gồm 6 chữ số">
+        <input class="otp-input" id="otpInput" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" aria-label="Mã OTP gồm 6 chữ số" aria-describedby="msg" required />
+      </div>
+      <p class="msg" id="msg" role="status" aria-live="polite"></p>
+      <p class="timer" id="timer" aria-live="polite"></p>
+      <div class="btn-wrap"><button class="btn" id="btn" type="button">Xác nhận</button></div>
+      <p class="resend">Chưa nhận được mã? <button class="link" id="resendButton" type="button">Gửi lại mã</button></p>
+    </div>
+  </div>
+  <script>
+    (function(){
+      var OTP_LENGTH=6;
+      var PENDING_EMAIL_KEY='vkl_pending_signup_email';
+      var SENT_AT_KEY='vkl_pending_signup_sent_at';
+      var REMEMBER_KEY='vkl_auth_remember';
+      var supabaseUrl='https://kxmmjpihaasqfxvyeoxz.supabase.co';
+      var supabaseKey='sb_publishable_1BFcHm4cSDYuKuI129P8Sg_Hm_5_rEh';
+      var boxesEl=document.getElementById('boxes');
+      var otpInput=document.getElementById('otpInput');
+      var msgEl=document.getElementById('msg');
+      var btn=document.getElementById('btn');
+      var timerEl=document.getElementById('timer');
+      var resendButton=document.getElementById('resendButton');
+      var slots=[];
+      var email='';
+      var client=null;
+      var code='';
+      var state='idle';
+      var resendBusy=false;
+      var resendSeconds=0;
+      var cooldownInterval=null;
+
+      for(var i=0;i<OTP_LENGTH;i++){
+        var slot=document.createElement('div');
+        slot.className='box';
+        slot.setAttribute('aria-hidden','true');
+        boxesEl.insertBefore(slot,otpInput);
+        slots.push(slot);
+      }
+
+      function setMessage(text,kind){
+        msgEl.textContent=text;
+        if(kind)msgEl.dataset.kind=kind;else delete msgEl.dataset.kind;
+      }
+
+      function maskedEmail(value){
+        var at=value.lastIndexOf('@');
+        if(at<1)return value;
+        var local=value.slice(0,at);
+        var visibleEnd=local.length>2?local.slice(-1):'';
+        return local.charAt(0)+'***'+visibleEnd+value.slice(at);
+      }
+
+      function render(){
+        var activeIndex=Math.min(code.length,OTP_LENGTH-1);
+        slots.forEach(function(slot,index){
+          slot.className='box'+(
+            state==='error'?' err':
+            state==='success'?' ok':
+            document.activeElement===otpInput&&activeIndex===index?' active':''
+          );
+          slot.replaceChildren();
+          if(code[index]){
+            var digit=document.createElement('span');
+            digit.className='pop';
+            digit.textContent=code[index];
+            slot.appendChild(digit);
+          }else if(document.activeElement===otpInput&&activeIndex===index&&state==='idle'){
+            var caret=document.createElement('span');
+            caret.className='caret';
+            slot.appendChild(caret);
+          }
+        });
+
+        otpInput.disabled=!email||state==='loading'||state==='success';
+        btn.disabled=!client||!email||code.length!==OTP_LENGTH||state==='loading'||state==='success';
+        resendButton.disabled=!client||!email||resendBusy||resendSeconds>0||state==='success';
+        resendButton.textContent=resendBusy?'Đang gửi...':'Gửi lại mã';
+
+        if(state==='loading'){
+          btn.className='btn morph';
+          btn.innerHTML='<svg class="spin" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="rgba(255,255,255,.28)" stroke-width="2.8"/><path d="M12 3a9 9 0 0 1 9 9" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></svg>';
+        }else if(state==='success'){
+          btn.className='btn morph ok';
+          btn.innerHTML='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path class="draw" d="M5 12.5L10 17.5L19 7" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+        }else{
+          btn.className='btn'+(state==='error'?' err':'');
+          btn.textContent=state==='error'?'Thử lại':'Xác nhận';
+        }
+      }
+
+      function showCooldown(){
+        if(resendSeconds>0){
+          var minutes=String(Math.floor(resendSeconds/60)).padStart(2,'0');
+          var seconds=String(resendSeconds%60).padStart(2,'0');
+          timerEl.textContent='Bạn có thể gửi mã mới sau '+minutes+':'+seconds+'.';
+        }else{
+          timerEl.textContent='Bạn có thể yêu cầu gửi mã mới nếu chưa nhận được email.';
+        }
+        render();
+      }
+
+      function startCooldown(seconds){
+        if(cooldownInterval)clearInterval(cooldownInterval);
+        resendSeconds=seconds;
+        showCooldown();
+        if(resendSeconds<=0)return;
+        cooldownInterval=setInterval(function(){
+          resendSeconds=Math.max(0,resendSeconds-1);
+          showCooldown();
+          if(resendSeconds===0){
+            clearInterval(cooldownInterval);
+            cooldownInterval=null;
+          }
+        },1000);
+      }
+
+      function otpErrorMessage(error){
+        var detail=String((error&&error.code)||'')+' '+String((error&&error.message)||'');
+        if((error&&error.status===429)||/rate.?limit|too many requests/i.test(detail)){
+          return 'Bạn thao tác quá nhanh. Hãy đợi một lúc rồi thử lại.';
+        }
+        if(/expired|otp_expired/i.test(detail)){
+          return 'Mã đã hết hạn. Hãy yêu cầu gửi mã mới.';
+        }
+        if(/invalid|token|otp/i.test(detail)){
+          return 'Mã không chính xác. Vui lòng kiểm tra email và thử lại.';
+        }
+        return 'Chưa thể xác minh mã. Kiểm tra kết nối mạng rồi thử lại.';
+      }
+
+      async function verify(){
+        if(!client||!email||state==='loading'||state==='success')return;
+        code=otpInput.value.replace(/[^0-9]/g,'').slice(0,OTP_LENGTH);
+        otpInput.value=code;
+        if(code.length!==OTP_LENGTH){
+          setMessage('Vui lòng nhập đủ 6 chữ số trong email.', 'error');
+          otpInput.focus();
+          render();
+          return;
+        }
+
+        state='loading';
+        setMessage('Đang xác minh mã...', 'info');
+        render();
+        try{
+          var result=await client.auth.verifyOtp({email:email,token:code,type:'signup'});
+          if(result.error)throw result.error;
+          if(!result.data||!result.data.session)throw new Error('OTP verification did not create a session.');
+          sessionStorage.removeItem(PENDING_EMAIL_KEY);
+          sessionStorage.removeItem(SENT_AT_KEY);
+          state='success';
+          setMessage('Xác minh thành công. Đang chuyển đến trang chủ...', 'success');
+          render();
+          setTimeout(function(){location.replace('mainapp.html#top');},850);
+        }catch(error){
+          var detail=String((error&&error.code)||'')+' '+String((error&&error.message)||'');
+          if(!/expired|invalid|token|otp|rate.?limit|too many requests/i.test(detail)){
+            console.error('Email OTP verification failed.',error);
+          }
+          state='error';
+          code='';
+          otpInput.value='';
+          setMessage(otpErrorMessage(error),'error');
+          render();
+          otpInput.focus();
+        }
+      }
+
+      async function resend(){
+        if(!client||!email||resendBusy||resendSeconds>0)return;
+        resendBusy=true;
+        setMessage('Đang gửi mã mới...', 'info');
+        render();
+        try{
+          var result=await client.auth.resend({type:'signup',email:email});
+          if(result.error)throw result.error;
+          code='';
+          otpInput.value='';
+          state='idle';
+          sessionStorage.setItem(SENT_AT_KEY,String(Date.now()));
+          setMessage('Đã gửi mã mới. Hãy kiểm tra hộp thư đến và thư rác.', 'success');
+          startCooldown(60);
+        }catch(error){
+          var detail=String((error&&error.code)||'')+' '+String((error&&error.message)||'');
+          if(!/expired|invalid|token|otp|rate.?limit|too many requests/i.test(detail)){
+            console.error('Email OTP resend failed.',error);
+          }
+          setMessage(otpErrorMessage(error),'error');
+          if(error&&error.status===429)startCooldown(60);
+        }finally{
+          resendBusy=false;
+          render();
+        }
+      }
+
+      otpInput.addEventListener('input',function(){
+        code=otpInput.value.replace(/[^0-9]/g,'').slice(0,OTP_LENGTH);
+        otpInput.value=code;
+        if(state==='error')state='idle';
+        if(msgEl.dataset.kind==='error')setMessage('');
+        render();
+      });
+      otpInput.addEventListener('focus',render);
+      otpInput.addEventListener('blur',render);
+      otpInput.addEventListener('keydown',function(event){
+        if(event.key==='Enter'){
+          event.preventDefault();
+          verify();
+        }
+      });
+      btn.addEventListener('click',verify);
+      resendButton.addEventListener('click',resend);
+      document.getElementById('backToSignup').addEventListener('click',function(){
+        location.replace('cutora.html#signup');
+      });
+
+      function initialize(){
+        email=sessionStorage.getItem(PENDING_EMAIL_KEY)||'';
+        if(!email){
+          setMessage('Không tìm thấy đăng ký cần xác minh. Hãy quay lại và đăng ký lại.', 'error');
+          render();
+          return;
+        }
+        document.getElementById('otpEmail').textContent=maskedEmail(email);
+        var storage=localStorage.getItem(REMEMBER_KEY)==='true'?localStorage:sessionStorage;
+        try{
+          if(!window.supabase||typeof window.supabase.createClient!=='function'){
+            throw new Error('Supabase library failed to load.');
+          }
+          client=window.supabase.createClient(supabaseUrl,supabaseKey,{
+            auth:{storage:storage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}
+          });
+          var sentAt=Number(sessionStorage.getItem(SENT_AT_KEY)||Date.now());
+          if(!sessionStorage.getItem(SENT_AT_KEY))sessionStorage.setItem(SENT_AT_KEY,String(sentAt));
+          startCooldown(Math.max(0,60-Math.floor((Date.now()-sentAt)/1000)));
+          otpInput.focus({preventScroll:true});
+          render();
+        }catch(error){
+          console.error('Email OTP page could not initialize.',error);
+          setMessage('Không tải được dịch vụ xác minh. Tải lại trang để thử lại.', 'error');
+          render();
+        }
+      }
+
+      if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initialize,{once:true});
+      else initialize();
+    })();
+  </script>
+</body>
+</html>

@@ -339,6 +339,8 @@ button,input{font:inherit;color:inherit}
     var client=null;
     var clientStorage=null;
     var rememberKey='vkl_auth_remember';
+    var pendingSignupEmailKey='vkl_pending_signup_email';
+    var pendingSignupSentAtKey='vkl_pending_signup_sent_at';
     var supabaseUrl='https://kxmmjpihaasqfxvyeoxz.supabase.co';
     var supabaseKey='sb_publishable_1BFcHm4cSDYuKuI129P8Sg_Hm_5_rEh';
     var authCallback=new URLSearchParams(location.search).has('code')||location.hash.indexOf('access_token=')!==-1;
@@ -404,6 +406,10 @@ button,input{font:inherit;color:inherit}
       authToggle.href=signup?'#login':'#signup';
       setStatus('');
     }
+    if(location.hash==='#signup'){
+      setMode(true);
+      emailInput.value=sessionStorage.getItem(pendingSignupEmailKey)||'';
+    }
     remember.addEventListener('change',function(){
       saveRememberChoice();
       client=null;
@@ -434,7 +440,6 @@ button,input{font:inherit;color:inherit}
         var result;
         if(signupMode){
           var options={data:{full_name:nameInput.value.trim(),username:usernameInput.value.trim().toLowerCase()}};
-          if(location.protocol==='https:'||location.protocol==='http:')options.emailRedirectTo=new URL('cutora.html',location.href).href;
           result=await authClient.auth.signUp({email:identifier.toLowerCase(),password:pw.value,options:options});
         }else if(identifier.indexOf('@')!==-1){
           result=await authClient.auth.signInWithPassword({email:identifier.toLowerCase(),password:pw.value});
@@ -454,9 +459,17 @@ button,input{font:inherit;color:inherit}
         }
         if(result.error)throw result.error;
         if(signupMode&&!result.data.session){
+          var signupUser=result.data&&result.data.user;
+          if(signupUser&&Array.isArray(signupUser.identities)&&signupUser.identities.length===0){
+            setStatus('Email này đã có tài khoản. Hãy đăng nhập hoặc dùng email khác.','error');
+            return;
+          }
+          sessionStorage.setItem(pendingSignupEmailKey,identifier.toLowerCase());
+          sessionStorage.setItem(pendingSignupSentAtKey,String(Date.now()));
           pw.value='';
           passwordConfirm.value='';
-          setStatus('Nếu email này có thể đăng ký, thư xác nhận đã được gửi. Hãy kiểm tra hộp thư và thư rác.','success');
+          location.replace('van-kim-long-otp.html');
+          return;
         }else{
           setStatus(signupMode?'Tạo tài khoản thành công. Đang chuyển trang...':'Đăng nhập thành công. Đang chuyển trang...','success');
           location.replace('mainapp.html#top');
