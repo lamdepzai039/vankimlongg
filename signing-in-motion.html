@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Signing you in... — Vạn Kim Long</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; height: 100%; background: #FFFFFF; font-family: "Be Vietnam Pro", system-ui, sans-serif; overflow: hidden; }
+    .overlay { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #FFFFFF; }
+    .glow { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 54% 48% at 50% 48%, rgba(255,90,31,0.065) 0%, rgba(255,255,255,0) 72%); }
+    .wrap { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; }
+    .caption { margin-top: 16px; font-size: 16px; font-weight: 500; color: #525A66; letter-spacing: -0.01em; display: flex; align-items: baseline; }
+    .dots { display: inline-flex; margin-left: 2px; gap: 1px; }
+    .d { display: inline-block; animation: dotWave 1.15s ease-in-out infinite; }
+    .d2 { animation-delay: 0.18s; } .d3 { animation-delay: 0.36s; }
+    @keyframes dotWave { 0%,60%,100%{opacity:.22;transform:translateY(0)} 30%{opacity:1;transform:translateY(-2.5px)} }
+    @keyframes drift { 0%,100%{transform:translate3d(-3px,0,0)} 50%{transform:translate3d(5px,0,0)} }
+    @keyframes bounce { 0%,100%{transform:translate3d(0,0,0) rotate(0deg)} 25%{transform:translate3d(0,-2.6px,0) rotate(-0.55deg)} 50%{transform:translate3d(0,-0.4px,0) rotate(0.25deg)} 75%{transform:translate3d(0,-3.2px,0) rotate(0.45deg)} }
+    @keyframes spin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+    @keyframes shdw { 0%,100%{transform:scaleX(1) scaleY(1);opacity:.14} 50%{transform:scaleX(.95) scaleY(.88);opacity:.09} }
+    @keyframes streak { 0%{transform:translate3d(26px,0,0) scaleX(.6);opacity:0} 25%{opacity:1} 100%{transform:translate3d(-52px,0,0) scaleX(1.1);opacity:0} }
+    @keyframes dash { from{stroke-dashoffset:0} to{stroke-dashoffset:48} }
+    @keyframes puff { 0%{transform:translate3d(0,0,0) scale(.45);opacity:.55} 100%{transform:translate3d(-34px,-11px,0) scale(1.65);opacity:0} }
+    .drift { animation: drift 2.4s ease-in-out infinite; }
+    .body { transform-box: fill-box; transform-origin: center bottom; animation: bounce .62s ease-in-out infinite; }
+    .wheel { transform-box: fill-box; transform-origin: center; animation: spin .48s linear infinite; }
+    .shadow { transform-box: fill-box; transform-origin: center; animation: shdw .62s ease-in-out infinite; }
+    .road { animation: dash .42s linear infinite; }
+    .s1 { animation: streak .85s cubic-bezier(.25,.46,.45,.94) infinite; }
+    .s2 { animation: streak .85s cubic-bezier(.25,.46,.45,.94) .22s infinite; }
+    .s3 { animation: streak .85s cubic-bezier(.25,.46,.45,.94) .44s infinite; }
+    .s4 { animation: streak .85s cubic-bezier(.25,.46,.45,.94) .66s infinite; }
+    .min { transform-origin: 146px 68px; animation: spin 1.35s linear infinite; }
+    .hr { transform-origin: 146px 68px; animation: spin 8.1s linear infinite; }
+    .e1 { transform-box: fill-box; transform-origin: center; animation: puff 1.05s ease-out infinite; }
+    .e2 { transform-box: fill-box; transform-origin: center; animation: puff 1.05s ease-out .35s infinite; }
+    .e3 { transform-box: fill-box; transform-origin: center; animation: puff 1.05s ease-out .7s infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .d, .drift, .body, .wheel, .shadow, .road, .s1, .s2, .s3, .s4, .min, .hr, .e1, .e2, .e3 { animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay" role="status" aria-live="polite">
+    <div class="glow"></div>
+    <div class="wrap">
+      <svg width="330" height="162" viewBox="0 0 330 162" fill="none" style="overflow:visible">
+        <defs>
+          <linearGradient id="bg" x1="0" y1="30" x2="0" y2="112" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FF824F" />
+            <stop offset="16%" stop-color="#FF5A1F" />
+            <stop offset="86%" stop-color="#FF5A1F" />
+            <stop offset="100%" stop-color="#E34510" />
+          </linearGradient>
+          <linearGradient id="bm" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.48" />
+            <stop offset="100%" stop-color="#FDE68A" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+        <line x1="28" y1="133" x2="306" y2="133" stroke="#E5E8EE" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="24 24" class="road" />
+        <ellipse cx="176" cy="128" rx="102" ry="6.5" fill="#1A202C" class="shadow" />
+        <g stroke-linecap="round">
+          <line x1="46" y1="52" x2="86" y2="52" stroke="#FF5A1F" stroke-width="4" opacity=".72" class="s1" />
+          <line x1="28" y1="69" x2="78" y2="69" stroke="#FFA07A" stroke-width="3.5" opacity=".65" class="s2" />
+          <line x1="42" y1="86" x2="82" y2="86" stroke="#FF5A1F" stroke-width="3.5" opacity=".58" class="s3" />
+          <line x1="54" y1="102" x2="86" y2="102" stroke="#E5E8EE" stroke-width="3" opacity=".85" class="s4" />
+        </g>
+        <g fill="#CBD5E1">
+          <circle cx="84" cy="112" r="4.5" class="e1" />
+          <circle cx="82" cy="111" r="4" class="e2" />
+          <circle cx="85" cy="113" r="3.5" class="e3" />
+        </g>
+        <g class="drift">
+          <path d="M 271 96 L 326 84 L 326 117 L 271 106 Z" fill="url(#bm)" />
+          <g class="body">
+            <rect x="88" y="32" width="116" height="74" rx="9" fill="url(#bg)" stroke="none" stroke-width="0" />
+            <rect x="96" y="36" width="100" height="4.5" rx="2.25" fill="#fff" opacity=".26" />
+            <rect x="142" y="42.5" width="8" height="3.2" rx="1.2" fill="#FFFFFF" />
+            <rect x="144.5" y="45" width="3" height="3" fill="#FFFFFF" />
+            <circle cx="146" cy="68" r="21" fill="#FFFFFF" stroke="none" stroke-width="0" />
+            <circle cx="146" cy="68" r="16.2" fill="none" stroke="#FF5A1F" stroke-width="2.8" />
+            <line x1="146" y1="54.2" x2="146" y2="56.8" stroke="#FF5A1F" stroke-width="2" stroke-linecap="round" />
+            <line x1="159.8" y1="68" x2="157.2" y2="68" stroke="#FF5A1F" stroke-width="2" stroke-linecap="round" />
+            <line x1="146" y1="81.8" x2="146" y2="79.2" stroke="#FF5A1F" stroke-width="2" stroke-linecap="round" />
+            <line x1="132.2" y1="68" x2="134.8" y2="68" stroke="#FF5A1F" stroke-width="2" stroke-linecap="round" />
+            <g class="hr"><line x1="146" y1="68" x2="153.5" y2="68" stroke="#FF5A1F" stroke-width="2.6" stroke-linecap="round" /></g>
+            <g class="min"><line x1="146" y1="68" x2="146" y2="57.2" stroke="#1A1D21" stroke-width="2.4" stroke-linecap="round" /></g>
+            <circle cx="146" cy="68" r="2.6" fill="#1A1D21" />
+            <rect x="202" y="96" width="8" height="8" fill="#27303F" />
+            <path d="M 209 50 H 242 C 250.5 50 256.4 54.6 259.6 62.6 L 268.2 84.2 C 269.6 87.6 270.4 91.2 270.4 95 V 104 C 270.4 107.3 267.7 110 264.4 110 H 209 V 50 Z" fill="#FFFFFF" stroke="#E3E7EE" stroke-width="2" />
+            <path d="M 218 58 H 241.5 C 246.2 58 249.6 60.6 251.5 64.9 L 257.6 79 H 218 V 58 Z" fill="#253247" />
+            <rect x="210" y="90.5" width="59" height="6.5" rx="1" fill="#FF5A1F" />
+            <rect x="263.5" y="95.5" width="8" height="7" rx="2.6" fill="#FBBF24" />
+            <rect x="86" y="94" width="4.5" height="8" rx="1.8" fill="#EF4444" />
+            <rect x="85" y="105" width="189" height="7.5" rx="3.75" fill="#27303F" />
+            <path d="M 110 112.5 A 18 18 0 0 1 146 112.5 Z" fill="#FFFFFF" />
+            <path d="M 220 112.5 A 18 18 0 0 1 256 112.5 Z" fill="#FFFFFF" />
+          </g>
+          <g transform="translate(128,113)"><g class="wheel"><circle r="15" fill="#1E2530" /><circle r="7.5" fill="#EFF2F6" /><line x1="-6.8" y1="0" x2="6.8" y2="0" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" /><line x1="0" y1="-6.8" x2="0" y2="6.8" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" /><circle r="2.2" fill="#FF5A1F" /></g></g>
+          <g transform="translate(238,113)"><g class="wheel"><circle r="15" fill="#1E2530" /><circle r="7.5" fill="#EFF2F6" /><line x1="-6.8" y1="0" x2="6.8" y2="0" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" /><line x1="0" y1="-6.8" x2="0" y2="6.8" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" /><circle r="2.2" fill="#FF5A1F" /></g></g>
+        </g>
+      </svg>
+      <p class="caption">Signing you in<span class="dots"><span class="d">.</span><span class="d d2">.</span><span class="d d3">.</span></span></p>
+    </div>
+  </div>
+</body>
+</html>
