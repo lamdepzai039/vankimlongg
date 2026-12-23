@@ -836,7 +836,7 @@ button,input,textarea{font:inherit}
 })();
 </script>
 <script>
-(() => {
+const initializeAccountMenu = () => {
   const loginLink = document.getElementById('loginLink');
   const userMenu = document.getElementById('userMenu');
   const userAvatar = document.getElementById('userAvatar');
@@ -875,7 +875,7 @@ button,input,textarea{font:inherit}
       loginLink.hidden = false;
       return;
     }
-    const displayName = (user.user_metadata && user.user_metadata.full_name) ||
+    const displayName = (user.user_metadata && (user.user_metadata.full_name || user.user_metadata.username)) ||
       (user.email ? user.email.split('@')[0] : '') || 'Tài khoản';
     const initials = displayName.trim().split(/\s+/).slice(-2).map(part => part.charAt(0)).join('').toLocaleUpperCase('vi-VN') || 'V';
     isAdmin = !!(user.app_metadata && user.app_metadata.role === 'admin');
@@ -1006,17 +1006,23 @@ button,input,textarea{font:inherit}
   (async () => {
     try {
       supabaseClient = getClient();
+      supabaseClient.auth.onAuthStateChange((_event, session) => showSession(session));
       const { data, error } = await supabaseClient.auth.getSession();
       if (error) throw error;
       showSession(data.session);
-      supabaseClient.auth.onAuthStateChange((_event, session) => showSession(session));
     } catch (error) {
       console.error('Supabase session could not be loaded.', error);
       loginLink.hidden = false;
       userMenu.hidden = true;
     }
   })();
-})();
+};
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initializeAccountMenu, { once: true });
+} else {
+  initializeAccountMenu();
+}
 </script>
 </body>
 </html>
