@@ -338,6 +338,113 @@ button,input,textarea{font:inherit}
 @media(max-width:560px){.company{padding:62px 20px 22px}.company h2{font-size:42px}.company-copy{font-size:14px}.company-details{gap:0 16px}.company-details strong{font-size:12px}.company-details small{font-size:10px}.contact-card{padding:23px 19px}.quote-panel{gap:22px;margin-top:34px;padding:20px 16px;border-radius:19px}.quote-heading{grid-template-columns:46px minmax(0,1fr);gap:12px}.quote-symbol{width:46px;height:46px;border-radius:13px}.quote-symbol svg{width:23px;height:23px}.quote-copy h3{font-size:34px}.quote-copy>p{font-size:14px}.quote-form-card{padding:21px 17px;border-radius:14px}.quote-form-heading{font-size:19px}.quote-form-note{margin-bottom:18px;font-size:12px}.quote-form{grid-template-columns:1fr;gap:13px}.quote-field.full,.quote-form button{grid-column:auto}.quote-form button{min-height:50px}.quote-result-actions{align-items:stretch}.quote-result-actions>*{flex:1}.company-footer{display:grid;gap:6px}.holiday-note{gap:7px;margin-top:11px;font-size:12px}}
 @media(max-width:560px){.admin-dialog-inner{padding:16px}.admin-dialog-header h2{font-size:19px}.admin-dialog-toolbar{align-items:flex-start}.admin-quote-top{display:grid;gap:4px}.admin-quote-date{order:-1}.admin-quote-details{grid-template-columns:1fr}.admin-quote-details .wide{grid-column:auto}}
 @media(prefers-reduced-motion:reduce){html,body{scroll-behavior:auto}.ticker,.float-panel,.hero-scroll-mark:after,.snowfall:before,.snowfall:after{animation:none!important}.scene:before,.hero-copy,.hero-primary,.hero-phone,.cta,.user-chevron{transition:none}}
+
+.admin-dialog{width:min(1240px,calc(100% - 32px));height:min(92dvh,940px);max-width:none;max-height:94dvh;margin:auto;padding:0;border:1px solid #dfe6eb;border-radius:18px;color:#172a3e;background:#f7f9fb;box-shadow:0 24px 70px rgba(7,23,37,.28)}
+.admin-dialog::backdrop{background:rgba(5,19,31,.68)}
+.admin-dialog-inner{display:grid;height:100%;grid-template-rows:auto auto auto minmax(0,1fr);padding:22px}
+.admin-dialog-header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.admin-dialog-header h2{margin:0;color:#10243a;font:750 23px/1.2 var(--sans);letter-spacing:-.02em}
+.admin-dialog-header p{margin:6px 0 0;color:#526174;font-size:12px;line-height:1.55}
+.admin-dialog-close{display:grid;width:40px;height:40px;flex:none;place-items:center;border:1px solid #dfe6eb;border-radius:10px;color:#26384c;background:#fff;font-size:22px;cursor:pointer}
+.admin-dialog-close:hover,.admin-control-button:hover{background:#f3f6f8}
+.admin-dialog-close:focus-visible,.admin-tab:focus-visible,.admin-control-button:focus-visible,.admin-control-select:focus-visible,.admin-control-input:focus-visible,.admin-control-textarea:focus-visible,.admin-save:focus-visible,.admin-copy-contact:focus-visible,.admin-add-button:focus-visible,.admin-fleet-toggle:focus-visible{outline:3px solid #c89521;outline-offset:3px}
+.admin-tabs{display:flex;gap:5px;margin:18px 0 0;padding:0 0 1px;border-bottom:1px solid #dce3eb;overflow-x:auto}
+.admin-tab{position:relative;min-height:42px;padding:0 14px;border:0;border-radius:9px 9px 0 0;color:#526174;background:transparent;font:700 12px/1.2 var(--sans);white-space:nowrap;cursor:pointer}
+.admin-tab[aria-selected="true"]{color:#163b34;background:#e8f1ed}
+.admin-tab[aria-selected="true"]:after{position:absolute;right:9px;bottom:-1px;left:9px;height:2px;background:#31745e;content:""}
+.admin-workspace-status{display:flex;min-height:34px;align-items:center;justify-content:space-between;gap:12px;color:#526174;font-size:12px;line-height:1.5}
+.admin-workspace-status[data-kind="error"]{color:#8a352d}
+.admin-workspace-status[data-kind="success"]{color:#245b37}
+.admin-workspace-status[data-kind="info"]{color:#315c7d}
+.admin-pane{display:none;min-height:0;grid-template-rows:auto minmax(0,1fr)}
+.admin-pane.is-active{display:grid}
+.admin-pane-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:12px}
+.admin-pane-heading h3{margin:0;color:#10243a;font-size:16px;font-weight:800;letter-spacing:-.02em}
+.admin-pane-heading p{margin:4px 0 0;color:#526174;font-size:11px;line-height:1.45}
+.admin-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.admin-search,.admin-filter,.admin-control-select,.admin-control-input,.admin-control-textarea{width:100%;min-height:38px;padding:8px 10px;border:1px solid #d5dee7;border-radius:8px;color:#20364c;background:#fff;font:500 12px/1.4 var(--sans)}
+.admin-search{width:min(270px,100%)}
+.admin-search::placeholder,.admin-control-input::placeholder,.admin-control-textarea::placeholder{color:#647487;opacity:1}
+.admin-filter{width:auto;min-width:145px}
+.admin-control-textarea{min-height:72px;resize:vertical}
+.admin-control-label{display:grid;gap:5px;min-width:0;color:#526174;font-size:10px;font-weight:700;line-height:1.3}
+.admin-control-button,.admin-add-button,.admin-save,.admin-export{min-height:38px;padding:0 12px;border:1px solid #d5dee7;border-radius:8px;color:#20364c;background:#fff;font:750 11px/1.3 var(--sans);cursor:pointer}
+.admin-control-button:hover{background:#f3f6f8}
+.admin-export{border-color:#d5b75f;color:#3d3012;background:#fff9e9}
+.admin-export:hover:not(:disabled){background:#fff1c8}
+.admin-control-button:disabled,.admin-export:disabled,.admin-save:disabled,.admin-add-button:disabled{cursor:not-allowed;opacity:.55}
+.admin-save,.admin-add-button{border-color:#24604e;color:#fff;background:#24604e}
+.admin-save:hover:not(:disabled),.admin-add-button:hover:not(:disabled){background:#174a3b}
+.admin-board{display:grid;grid-template-columns:repeat(5,minmax(225px,1fr));gap:10px;min-height:0;overflow:auto;align-items:stretch}
+.admin-column{display:grid;min-height:0;grid-template-rows:auto minmax(0,1fr);border:1px solid #dfe6eb;border-radius:12px;background:#edf1f4}
+.admin-column-header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px;border-bottom:1px solid #dfe6eb}
+.admin-column-header h4{margin:0;color:#20364c;font-size:11px;font-weight:800}
+.admin-column-count{display:grid;min-width:24px;height:24px;place-items:center;border-radius:7px;color:#35475a;background:#fff;font-size:10px;font-weight:800;font-variant-numeric:tabular-nums}
+.admin-column-list{display:grid;align-content:start;gap:9px;overflow:auto;padding:9px}
+.admin-work-card{padding:12px;border:1px solid #dfe6eb;border-radius:10px;background:#fff}
+.admin-work-card[data-overdue="true"]{border-color:#dfaaa5;background:#fff9f8}
+.admin-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.admin-card-head strong{color:#10243a;font-size:12px;line-height:1.4}
+.admin-card-date{flex:none;color:#647487;font-size:10px;font-variant-numeric:tabular-nums}
+.admin-card-phone{display:inline-block;margin-top:4px;color:#24547a;font-size:11px;font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.admin-card-route{margin:10px 0 4px;color:#20364c;font-size:11px;font-weight:750;line-height:1.45}
+.admin-card-cargo{margin:0;color:#526174;font-size:10px;line-height:1.45;overflow-wrap:anywhere}
+.admin-card-fields{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:11px}
+.admin-card-fields .wide{grid-column:1/-1}
+.admin-card-actions{display:flex;align-items:center;gap:8px;margin-top:9px}
+.admin-card-feedback{min-height:16px;color:#245b37;font-size:10px;line-height:1.4}
+.admin-history{margin-top:7px;border-top:1px solid #e5eaf0}
+.admin-history summary{padding-top:8px;color:#526174;font-size:10px;font-weight:700;cursor:pointer}
+.admin-history-list{display:grid;gap:6px;margin:8px 0 0;padding:0;list-style:none}
+.admin-history-list li{color:#526174;font-size:10px;line-height:1.45}
+.admin-history-list time{display:block;color:#647487;font-size:9px}
+.admin-list{display:grid;align-content:start;gap:8px;min-height:0;overflow:auto}
+.admin-dispatch-card{display:grid;grid-template-columns:minmax(170px,.9fr) minmax(300px,1.8fr) auto;align-items:start;gap:14px;padding:13px;border:1px solid #dfe6eb;border-radius:10px;background:#fff}
+.admin-dispatch-card h4{margin:0;color:#10243a;font-size:12px}
+.admin-dispatch-card p{margin:5px 0 0;color:#526174;font-size:10px;line-height:1.45}
+.admin-dispatch-fields{display:grid;grid-template-columns:repeat(3,minmax(120px,1fr));gap:8px}
+.admin-dispatch-action{justify-self:end}
+.admin-fleet-grid{display:grid;grid-template-columns:minmax(240px,.75fr) minmax(0,1.25fr);gap:14px;min-height:0;overflow:auto}
+.admin-fleet-forms{display:grid;align-content:start;gap:12px}
+.admin-fleet-form{display:grid;gap:9px;padding:14px;border:1px solid #dfe6eb;border-radius:11px;background:#fff}
+.admin-fleet-form h4{margin:0 0 2px;color:#10243a;font-size:13px}
+.admin-fleet-form-fields{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.admin-fleet-form-fields .wide{grid-column:1/-1}
+.admin-directory{display:grid;align-content:start;gap:8px}
+.admin-directory-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:11px 12px;border:1px solid #dfe6eb;border-radius:9px;background:#fff}
+.admin-directory-row strong{display:block;color:#20364c;font-size:11px}
+.admin-directory-row span{display:block;margin-top:3px;color:#526174;font-size:10px}
+.admin-directory-row[data-inactive="true"]{opacity:.68}
+.admin-fleet-toggle{min-height:32px;padding:0 9px;border:1px solid #d5dee7;border-radius:7px;color:#20364c;background:#fff;font:700 10px/1.3 var(--sans);cursor:pointer}
+.admin-analytics{min-height:0;overflow:auto;padding-right:4px}
+.admin-analytics-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+.admin-analytics-stat{padding:12px;border:1px solid #dfe6eb;border-radius:10px;background:#fff}
+.admin-analytics-stat span{display:block;color:#526174;font-size:10px;font-weight:700;line-height:1.4}
+.admin-analytics-stat strong{display:block;margin-top:6px;color:#10243a;font-size:21px;font-weight:800;font-variant-numeric:tabular-nums}
+.admin-analytics-stat small{display:block;margin-top:4px;color:#647487;font-size:9px;line-height:1.4}
+.admin-analytics-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(270px,.7fr);gap:12px;margin-top:12px}
+.admin-report-panel{min-width:0;padding:14px;border:1px solid #dfe6eb;border-radius:10px;background:#fff}
+.admin-report-panel h4{margin:0;color:#20364c;font-size:12px}
+.admin-report-panel>p{margin:5px 0 12px;color:#647487;font-size:10px;line-height:1.45}
+.admin-daily-chart{display:grid;grid-template-columns:repeat(30,minmax(14px,1fr));align-items:end;gap:5px;min-height:155px;overflow-x:auto;padding-top:8px}
+.admin-day-bar{display:grid;min-width:14px;height:138px;grid-template-rows:minmax(0,1fr) auto;align-items:end;gap:6px;text-align:center}
+.admin-day-bar-track{display:flex;height:100%;align-items:flex-end;justify-content:center}
+.admin-day-bar-fill{width:min(20px,80%);min-height:2px;border-radius:4px 4px 0 0;background:#32745e}
+.admin-day-bar-fill[data-won="true"]{background:#c89521}
+.admin-day-bar time{color:#647487;font-size:8px;white-space:nowrap}
+.admin-route-table{width:100%;border-collapse:collapse;font-size:10px}
+.admin-route-table th,.admin-route-table td{padding:8px 5px;border-bottom:1px solid #e8edf1;text-align:left;vertical-align:top}
+.admin-route-table th{color:#647487;font-size:9px;font-weight:750}
+.admin-route-table td{color:#35475a;line-height:1.4}
+.admin-route-table td:last-child,.admin-route-table th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.admin-empty{padding:24px 14px;border:1px dashed #cbd5df;border-radius:10px;color:#526174;background:#fff;text-align:center;font-size:12px;line-height:1.6}
+.admin-empty[data-kind="error"]{border-color:#e5b9b5;color:#8a352d;background:#fff8f7}
+.admin-skeleton{height:105px;border:1px solid #e2e8ee;border-radius:10px;background:linear-gradient(100deg,#f3f6f8 25%,#e9eef2 40%,#f3f6f8 60%);background-size:200% 100%;animation:adminShimmer 1.4s ease-in-out infinite}
+@keyframes adminShimmer{to{background-position-x:-200%}}
+@media(prefers-reduced-motion:reduce){.admin-skeleton{animation:none;background:#f3f6f8}}
+@media(max-width:900px){.admin-dispatch-card{grid-template-columns:minmax(140px,.7fr) minmax(0,1.3fr)}
+@media(max-width:700px){.admin-dialog-inner{padding:16px}
+@media(max-width:560px){.admin-dialog{width:100%;height:100dvh;max-height:100dvh;border-radius:0}
 </style>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -554,18 +661,150 @@ button,input,textarea{font:inherit}
   <div class="admin-dialog-inner">
     <header class="admin-dialog-header">
       <div>
-        <h2 id="adminQuotesTitle">Yêu cầu báo giá</h2>
-        <p>Hiển thị tối đa 50 yêu cầu mới nhất.</p>
+        <h2 id="adminQuotesTitle">Trung tâm vận hành</h2>
+        <p>Quản lý khách hàng tiềm năng, điều phối chuyến và theo dõi hoạt động.</p>
       </div>
-      <button class="admin-dialog-close" id="closeAdminQuotes" type="button" aria-label="Đóng danh sách">
+      <button class="admin-dialog-close" id="closeAdminQuotes" type="button" aria-label="Đóng trung tâm admin">
         <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg>
       </button>
     </header>
-    <div class="admin-dialog-toolbar">
-      <span class="admin-dialog-status" id="adminQuotesStatus" role="status" aria-live="polite"></span>
-      <button class="admin-refresh" id="refreshAdminQuotes" type="button">Tải lại</button>
-    </div>
-    <div class="admin-quote-list" id="adminQuoteList" aria-live="polite"></div>
+    <nav class="admin-tabs" role="tablist" aria-label="Khu vực quản trị">
+      <button class="admin-tab" id="adminTabCrm" type="button" role="tab" aria-selected="true" aria-controls="adminPanelCrm" data-admin-tab="crm">CRM yêu cầu</button>
+      <button class="admin-tab" id="adminTabDispatch" type="button" role="tab" aria-selected="false" aria-controls="adminPanelDispatch" data-admin-tab="dispatch" tabindex="-1">Điều phối</button>
+      <button class="admin-tab" id="adminTabFleet" type="button" role="tab" aria-selected="false" aria-controls="adminPanelFleet" data-admin-tab="fleet" tabindex="-1">Xe & tài xế</button>
+      <button class="admin-tab" id="adminTabAnalytics" type="button" role="tab" aria-selected="false" aria-controls="adminPanelAnalytics" data-admin-tab="analytics" tabindex="-1">Phân tích</button>
+    </nav>
+    <div class="admin-workspace-status" id="adminQuotesStatus" role="status" aria-live="polite"></div>
+    <section class="admin-pane is-active" id="adminPanelCrm" role="tabpanel" aria-labelledby="adminTabCrm" data-admin-panel="crm">
+      <header class="admin-pane-heading">
+        <div>
+          <h3>Luồng xử lý yêu cầu</h3>
+          <p>100 yêu cầu mới nhất · cập nhật trạng thái, ưu tiên, phụ trách và lịch nhắc.</p>
+        </div>
+        <div class="admin-toolbar">
+          <input class="admin-search" id="adminQuoteSearch" type="search" autocomplete="off" placeholder="Tìm tên, số điện thoại, tuyến..." aria-label="Tìm yêu cầu báo giá">
+          <select class="admin-filter" id="adminQuotePeriod" aria-label="Lọc theo thời gian">
+            <option value="all">Mọi thời điểm</option>
+            <option value="today">Hôm nay</option>
+            <option value="7days">7 ngày gần nhất</option>
+            <option value="30days">30 ngày gần nhất</option>
+          </select>
+          <button class="admin-export" id="exportAdminQuotes" type="button" disabled>Xuất CSV</button>
+          <button class="admin-control-button" id="refreshAdminQuotes" type="button">Tải lại</button>
+        </div>
+      </header>
+      <div class="admin-board" id="adminCrmBoard" aria-label="Bảng CRM">
+        <section class="admin-column" aria-label="Mới">
+          <header class="admin-column-header"><h4>Mới</h4><span class="admin-column-count" data-column-count="new">0</span></header>
+          <div class="admin-column-list" data-column-list="new"></div>
+        </section>
+        <section class="admin-column" aria-label="Đang liên hệ">
+          <header class="admin-column-header"><h4>Đang liên hệ</h4><span class="admin-column-count" data-column-count="contacting">0</span></header>
+          <div class="admin-column-list" data-column-list="contacting"></div>
+        </section>
+        <section class="admin-column" aria-label="Đã báo giá">
+          <header class="admin-column-header"><h4>Đã báo giá</h4><span class="admin-column-count" data-column-count="quoted">0</span></header>
+          <div class="admin-column-list" data-column-list="quoted"></div>
+        </section>
+        <section class="admin-column" aria-label="Đã chốt">
+          <header class="admin-column-header"><h4>Đã chốt</h4><span class="admin-column-count" data-column-count="won">0</span></header>
+          <div class="admin-column-list" data-column-list="won"></div>
+        </section>
+        <section class="admin-column" aria-label="Không tiếp tục">
+          <header class="admin-column-header"><h4>Không tiếp tục</h4><span class="admin-column-count" data-column-count="lost">0</span></header>
+          <div class="admin-column-list" data-column-list="lost"></div>
+        </section>
+      </div>
+    </section>
+    <section class="admin-pane" id="adminPanelDispatch" role="tabpanel" aria-labelledby="adminTabDispatch" data-admin-panel="dispatch" hidden>
+      <header class="admin-pane-heading">
+        <div>
+          <h3>Điều phối chuyến</h3>
+          <p>Gán xe và tài xế, đặt lịch nhận/giao hàng, theo dõi trạng thái chuyến.</p>
+        </div>
+        <div class="admin-toolbar">
+          <input class="admin-search" id="adminDispatchSearch" type="search" autocomplete="off" placeholder="Tìm chuyến, khách hàng, tuyến..." aria-label="Tìm chuyến điều phối">
+          <select class="admin-filter" id="adminDispatchFilter" aria-label="Lọc trạng thái điều phối">
+            <option value="open">Chuyến cần xử lý</option>
+            <option value="all">Tất cả yêu cầu</option>
+            <option value="assigned">Đã phân xe</option>
+            <option value="in_transit">Đang vận chuyển</option>
+            <option value="delivered">Đã giao</option>
+          </select>
+        </div>
+      </header>
+      <div class="admin-list" id="adminDispatchList" aria-live="polite"></div>
+    </section>
+    <section class="admin-pane" id="adminPanelFleet" role="tabpanel" aria-labelledby="adminTabFleet" data-admin-panel="fleet" hidden>
+      <header class="admin-pane-heading">
+        <div>
+          <h3>Danh mục xe và tài xế</h3>
+          <p>Thêm thông tin thật của đội xe để dùng trong điều phối; bản ghi ngừng hoạt động được lưu để giữ lịch sử.</p>
+        </div>
+      </header>
+      <div class="admin-fleet-grid">
+        <div class="admin-fleet-forms">
+          <form class="admin-fleet-form" id="adminVehicleForm">
+            <h4>Thêm xe</h4>
+            <div class="admin-fleet-form-fields">
+              <label class="admin-control-label">Biển số xe<input class="admin-control-input" name="plate_number" autocomplete="off" required></label>
+              <label class="admin-control-label">Loại xe<input class="admin-control-input" name="vehicle_type" placeholder="Ví dụ: xe tải thùng" required></label>
+              <label class="admin-control-label wide">Tải trọng (kg)<input class="admin-control-input" name="capacity_kg" type="number" min="0" step="any"></label>
+              <label class="admin-control-label wide">Ghi chú<input class="admin-control-input" name="notes"></label>
+            </div>
+            <button class="admin-add-button" type="submit">Thêm vào danh mục</button>
+          </form>
+          <form class="admin-fleet-form" id="adminDriverForm">
+            <h4>Thêm tài xế</h4>
+            <div class="admin-fleet-form-fields">
+              <label class="admin-control-label wide">Họ tên<input class="admin-control-input" name="full_name" autocomplete="name" required></label>
+              <label class="admin-control-label">Số điện thoại<input class="admin-control-input" name="phone" type="tel" autocomplete="tel" required></label>
+              <label class="admin-control-label">Hạng bằng<input class="admin-control-input" name="license_class"></label>
+              <label class="admin-control-label wide">Ghi chú<input class="admin-control-input" name="notes"></label>
+            </div>
+            <button class="admin-add-button" type="submit">Thêm vào danh mục</button>
+          </form>
+        </div>
+        <div>
+          <h4>Đội xe</h4>
+          <div class="admin-directory" id="adminVehicleDirectory" aria-live="polite"></div>
+          <h4>Tài xế</h4>
+          <div class="admin-directory" id="adminDriverDirectory" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+    <section class="admin-pane" id="adminPanelAnalytics" role="tabpanel" aria-labelledby="adminTabAnalytics" data-admin-panel="analytics" hidden>
+      <header class="admin-pane-heading">
+        <div>
+          <h3>Bức tranh hoạt động</h3>
+          <p>Số liệu tổng hợp từ yêu cầu thật trong Supabase; không ước tính doanh thu khi chưa có dữ liệu giá.</p>
+        </div>
+      </header>
+      <div class="admin-analytics" id="adminAnalyticsContent">
+        <div class="admin-analytics-stats">
+          <article class="admin-analytics-stat"><span>Tổng yêu cầu</span><strong id="analyticsTotal">—</strong><small>Toàn bộ dữ liệu</small></article>
+          <article class="admin-analytics-stat"><span>30 ngày qua</span><strong id="analyticsMonth">—</strong><small>Yêu cầu mới</small></article>
+          <article class="admin-analytics-stat"><span>Đã chốt</span><strong id="analyticsWon">—</strong><small id="analyticsConversion">Tỷ lệ chốt —</small></article>
+          <article class="admin-analytics-stat"><span>Nhắc quá hạn</span><strong id="analyticsOverdue">—</strong><small>Cần theo dõi</small></article>
+          <article class="admin-analytics-stat"><span>Chưa phân công</span><strong id="analyticsUnassigned">—</strong><small>Yêu cầu đang mở</small></article>
+        </div>
+        <div class="admin-analytics-grid">
+          <section class="admin-report-panel">
+            <h4>Yêu cầu theo ngày</h4>
+            <p>30 ngày gần nhất · cột vàng thể hiện yêu cầu đã chốt.</p>
+            <div class="admin-daily-chart" id="adminDailyChart" role="img" aria-label="Biểu đồ yêu cầu theo ngày"></div>
+          </section>
+          <section class="admin-report-panel">
+            <h4>Tuyến được hỏi nhiều</h4>
+            <p>Top tuyến theo số yêu cầu trong 30 ngày gần nhất.</p>
+            <table class="admin-route-table">
+              <thead><tr><th>Tuyến</th><th>Yêu cầu</th><th>Chốt</th></tr></thead>
+              <tbody id="adminRouteTable"></tbody>
+            </table>
+          </section>
+        </div>
+      </div>
+    </section>
   </div>
 </dialog>
 
@@ -836,194 +1075,6 @@ button,input,textarea{font:inherit}
   document.getElementById('year').textContent = String(new Date().getFullYear());
 })();
 </script>
-<script>
-const initializeAccountMenu = () => {
-  const loginLink = document.getElementById('loginLink');
-  const userMenu = document.getElementById('userMenu');
-  const userAvatar = document.getElementById('userAvatar');
-  const navUserName = document.getElementById('navUserName');
-  const navUserEmail = document.getElementById('navUserEmail');
-  const userMenuStatus = document.getElementById('userMenuStatus');
-  const openAdminQuotes = document.getElementById('openAdminQuotes');
-  const signOutButton = document.getElementById('signOutButton');
-  const adminDialog = document.getElementById('adminQuotesDialog');
-  const adminQuoteList = document.getElementById('adminQuoteList');
-  const adminQuotesStatus = document.getElementById('adminQuotesStatus');
-  const refreshAdminQuotes = document.getElementById('refreshAdminQuotes');
-  const closeAdminQuotes = document.getElementById('closeAdminQuotes');
-  const supabaseUrl = 'https://kxmmjpihaasqfxvyeoxz.supabase.co';
-  const supabaseKey = 'sb_publishable_1BFcHm4cSDYuKuI129P8Sg_Hm_5_rEh';
-  let supabaseClient;
-  let isAdmin = false;
-
-  const getClient = () => {
-    if (window.vklSupabaseClient) return window.vklSupabaseClient;
-    if (!window.supabase || typeof window.supabase.createClient !== 'function') {
-      throw new Error('Không tải được thư viện Supabase.');
-    }
-    const storage = localStorage.getItem('vkl_auth_remember') === 'true' ? localStorage : sessionStorage;
-    window.vklSupabaseClient = window.supabase.createClient(supabaseUrl, supabaseKey, {
-      auth: { storage, persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
-    });
-    return window.vklSupabaseClient;
-  };
-
-  const showSession = session => {
-    const user = session && session.user;
-    if (!user) {
-      isAdmin = false;
-      userMenu.hidden = true;
-      loginLink.hidden = false;
-      return;
-    }
-    const displayName = (user.user_metadata && (user.user_metadata.full_name || user.user_metadata.username)) ||
-      (user.email ? user.email.split('@')[0] : '') || 'Tài khoản';
-    const initials = displayName.trim().split(/\s+/).slice(-2).map(part => part.charAt(0)).join('').toLocaleUpperCase('vi-VN') || 'V';
-    isAdmin = !!(user.app_metadata && user.app_metadata.role === 'admin');
-    loginLink.hidden = true;
-    userMenu.hidden = false;
-    navUserName.textContent = displayName;
-    navUserName.title = displayName;
-    userAvatar.textContent = initials;
-    userMenu.querySelector('summary').setAttribute('aria-label', 'Tài khoản ' + displayName);
-    navUserEmail.textContent = user.email || '';
-    openAdminQuotes.hidden = !isAdmin;
-    userMenuStatus.textContent = '';
-  };
-
-  const setAdminStatus = (text, kind) => {
-    adminQuotesStatus.textContent = text;
-    if (kind) adminQuotesStatus.dataset.kind = kind;
-    else delete adminQuotesStatus.dataset.kind;
-  };
-
-  const addDetail = (container, label, value, wide) => {
-    const item = document.createElement('div');
-    if (wide) item.className = 'wide';
-    const heading = document.createElement('b');
-    heading.textContent = label + ': ';
-    const text = document.createElement('span');
-    text.textContent = value || 'Chưa cung cấp';
-    item.append(heading, text);
-    container.appendChild(item);
-  };
-
-  const renderQuote = quote => {
-    const card = document.createElement('article');
-    card.className = 'admin-quote-card';
-    const header = document.createElement('div');
-    header.className = 'admin-quote-top';
-    const identity = document.createElement('div');
-    const name = document.createElement('strong');
-    name.textContent = quote.contact_name || 'Khách hàng';
-    const phone = document.createElement('a');
-    phone.className = 'admin-quote-contact';
-    phone.textContent = quote.phone || 'Chưa có số điện thoại';
-    const phoneDigits = String(quote.phone || '').replace(/[^\d+]/g, '');
-    if (/^\+?\d{5,20}$/.test(phoneDigits)) phone.href = 'tel:' + phoneDigits;
-    else phone.removeAttribute('href');
-    identity.append(name, document.createElement('br'), phone);
-
-    const date = document.createElement('time');
-    date.className = 'admin-quote-date';
-    const created = new Date(quote.created_at);
-    date.dateTime = Number.isNaN(created.getTime()) ? '' : created.toISOString();
-    date.textContent = Number.isNaN(created.getTime()) ? 'Ngày chưa rõ' : created.toLocaleString('vi-VN');
-    header.append(identity, date);
-
-    const details = document.createElement('div');
-    details.className = 'admin-quote-details';
-    addDetail(details, 'Tuyến', [quote.origin, quote.destination].filter(Boolean).join(' → ') || 'Chưa cung cấp');
-    addDetail(details, 'Hàng hóa', quote.cargo_details);
-    addDetail(details, 'Ghi chú', quote.notes, true);
-    card.append(header, details);
-    return card;
-  };
-
-  const loadQuotes = async () => {
-    if (!isAdmin) {
-      setAdminStatus('Tài khoản hiện tại không có quyền xem biểu mẫu.', 'error');
-      return;
-    }
-    refreshAdminQuotes.disabled = true;
-    refreshAdminQuotes.setAttribute('aria-busy', 'true');
-    refreshAdminQuotes.textContent = 'Đang tải...';
-    adminQuoteList.replaceChildren();
-    setAdminStatus('Đang tải yêu cầu mới nhất...', 'info');
-    try {
-      const { data, error } = await supabaseClient
-        .from('quote_requests')
-        .select('id,contact_name,phone,origin,destination,cargo_details,notes,created_at')
-        .order('created_at', { ascending: false })
-        .limit(50);
-      if (error) throw error;
-      if (!data || data.length === 0) {
-        const empty = document.createElement('p');
-        empty.className = 'admin-empty';
-        empty.textContent = 'Chưa có biểu mẫu báo giá nào được gửi.';
-        adminQuoteList.appendChild(empty);
-        setAdminStatus('Đã tải xong.', 'success');
-      } else {
-        data.forEach(quote => adminQuoteList.appendChild(renderQuote(quote)));
-        setAdminStatus('Đang hiển thị ' + data.length + ' yêu cầu mới nhất.', 'success');
-      }
-    } catch (error) {
-      console.error('Admin quote requests could not be loaded.', error);
-      setAdminStatus('Không tải được biểu mẫu. Kiểm tra quyền admin/RLS và thử tải lại.', 'error');
-    } finally {
-      refreshAdminQuotes.disabled = false;
-      refreshAdminQuotes.removeAttribute('aria-busy');
-      refreshAdminQuotes.textContent = 'Tải lại';
-    }
-  };
-
-  document.getElementById('closeAdminQuotes').addEventListener('click', () => adminDialog.close());
-  adminDialog.addEventListener('click', event => {
-    if (event.target === adminDialog) adminDialog.close();
-  });
-  refreshAdminQuotes.addEventListener('click', loadQuotes);
-  openAdminQuotes.addEventListener('click', () => {
-    userMenu.open = false;
-    if (!isAdmin) return;
-    adminDialog.showModal();
-    loadQuotes();
-  });
-  signOutButton.addEventListener('click', async () => {
-    signOutButton.disabled = true;
-    signOutButton.textContent = 'Đang đăng xuất...';
-    userMenuStatus.textContent = '';
-    try {
-      const { error } = await supabaseClient.auth.signOut({ scope: 'local' });
-      if (error) throw error;
-      location.replace('cutora.html');
-    } catch (error) {
-      console.error('Supabase sign-out failed.', error);
-      userMenuStatus.textContent = 'Chưa đăng xuất được. Vui lòng thử lại.';
-      signOutButton.disabled = false;
-      signOutButton.textContent = 'Đăng xuất';
-    }
-  });
-
-  (async () => {
-    try {
-      supabaseClient = getClient();
-      supabaseClient.auth.onAuthStateChange((_event, session) => showSession(session));
-      const { data, error } = await supabaseClient.auth.getSession();
-      if (error) throw error;
-      showSession(data.session);
-    } catch (error) {
-      console.error('Supabase session could not be loaded.', error);
-      loginLink.hidden = false;
-      userMenu.hidden = true;
-    }
-  })();
-};
-
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', initializeAccountMenu, { once: true });
-} else {
-  initializeAccountMenu();
-}
-</script>
+<script defer src="admin-operations.js"></script>
 </body>
 </html>
